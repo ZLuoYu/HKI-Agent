@@ -1,0 +1,7875 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+   content="width=device-width, initial-scale=1.0">
+
+<title>智慧家政AI面试官</title>
+
+<style>
+
+/* =========================================================
+   全局
+========================================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+}
+
+body {
+    font-family:
+        "Microsoft YaHei",
+        "PingFang SC",
+        Arial,
+        sans-serif;
+
+    background: #f5f7fb;
+    color: #1f2937;
+}
+
+
+/* =========================================================
+   顶部
+========================================================= */
+
+.header {
+    height: 68px;
+
+    background: #ffffff;
+
+    display: flex;
+    align-items: center;
+
+    padding: 0 40px;
+
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.logo {
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.logo span {
+    font-size: 13px;
+
+    color: #9ca3af;
+
+    margin-left: 10px;
+
+    font-weight: normal;
+}
+
+
+/* =========================================================
+   页面容器
+========================================================= */
+
+.container {
+    width: 1180px;
+
+    max-width: calc(100% - 40px);
+
+    margin: 30px auto 50px;
+}
+
+.title {
+    margin-bottom: 24px;
+}
+
+.title h1 {
+    margin: 0 0 8px;
+
+    font-size: 28px;
+}
+
+.title p {
+    margin: 0;
+
+    color: #6b7280;
+}
+
+
+/* =========================================================
+   通用卡片
+========================================================= */
+
+.card {
+    background: #ffffff;
+
+    border-radius: 14px;
+
+    padding: 25px;
+
+    margin-bottom: 20px;
+
+    box-shadow:
+        0 4px 15px rgba(0, 0, 0, 0.04);
+}
+
+.card-title {
+    font-size: 18px;
+
+    font-weight: 700;
+
+    margin-bottom: 18px;
+}
+
+.job-setup-intro {
+    color: #748094;
+    line-height: 1.7;
+    margin: -7px 0 22px;
+    max-width: 680px;
+}
+
+.job-requirement-card {
+    border: 1px solid #e8ebf3;
+    background:
+        radial-gradient(ellipse at 92% 0%, rgba(124, 110, 245, .075), transparent 33%),
+        #fff;
+    box-shadow: 0 16px 42px rgba(30, 41, 59, .065);
+    padding: 30px;
+}
+
+.job-step-heading {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 10px;
+}
+
+.job-step-number {
+    display: grid;
+    place-items: center;
+    flex: 0 0 36px;
+    height: 36px;
+    border-radius: 11px;
+    color: #5b50d6;
+    background: #eeedff;
+    font-size: 13px;
+    font-weight: 750;
+}
+
+.job-step-heading .card-title {
+    margin: 0 0 4px;
+    font-size: 19px;
+    letter-spacing: -.02em;
+}
+
+.job-step-heading p {
+    margin: 0;
+    color: #778196;
+    font-size: 13px;
+}
+
+.role-template-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 13px;
+    margin-top: 20px;
+}
+
+.role-template-card {
+    text-align: left;
+    position: relative;
+    min-height: 108px;
+    padding: 18px 17px;
+    background: #fff;
+    color: #263248;
+    border: 1px solid #e4e8f0;
+    border-radius: 15px;
+    box-shadow: 0 3px 10px rgba(24, 34, 57, .025);
+    transition: transform .2s ease, border-color .2s ease, background .2s ease, box-shadow .2s ease;
+}
+
+.role-template-card:hover {
+    transform: translateY(-3px);
+    border-color: #c5c0ff;
+    box-shadow: 0 12px 24px rgba(74, 66, 158, .09);
+}
+
+.role-template-card.active {
+    border: 1.5px solid #7568e8;
+    background: linear-gradient(145deg, #f8f7ff, #fff 78%);
+    box-shadow: 0 0 0 4px rgba(117, 104, 232, .09), 0 12px 26px rgba(74, 66, 158, .08);
+}
+
+.role-template-card strong {
+    display: block;
+    font-size: 16px;
+    margin-bottom: 7px;
+    letter-spacing: -.01em;
+}
+
+.role-template-card span {
+    display: block;
+    color: #7a8497;
+    font-size: 12px;
+    line-height: 1.55;
+    font-weight: 400;
+}
+
+.job-template-detail {
+    margin-top: 17px;
+    padding: 21px 22px;
+    border-radius: 15px;
+    background: linear-gradient(130deg, #f8f9ff, #f9fbfd 72%);
+    border: 1px solid #eaecf5;
+    animation: jobPanelIn .28s ease both;
+}
+
+.job-template-detail h3 {
+    margin: 0 0 14px;
+    font-size: 16px;
+}
+
+.job-template-columns {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 28px;
+}
+
+.job-template-columns h4 {
+    margin: 0 0 7px;
+    color: #555f75;
+    font-size: 13px;
+}
+
+.job-template-columns ul {
+    margin: 0;
+    padding-left: 18px;
+    color: #566176;
+    line-height: 1.65;
+    font-size: 13px;
+}
+
+.job-customize {
+    margin-top: 22px;
+    padding: 22px;
+    border: 1px solid #e9ecf2;
+    border-radius: 15px;
+    background: rgba(255, 255, 255, .82);
+}
+
+.job-customize-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.job-customize-heading h3 {
+    margin: 0 0 4px;
+    font-size: 17px;
+    letter-spacing: -.015em;
+}
+
+.job-customize-heading p {
+    margin: 0;
+    color: #64748b;
+    font-size: 13px;
+}
+
+.job-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 18px;
+}
+
+.job-form-grid label,
+.job-file-label {
+    display: block;
+    margin-bottom: 7px;
+    color: #475569;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.job-form-grid input,
+.job-form-grid select,
+.job-form-grid textarea {
+    width: 100%;
+    min-height: 42px;
+    padding: 10px 12px;
+    border: 1px solid #e0e4eb;
+    border-radius: 9px;
+    background: #fff;
+    color: #1f2937;
+    font: inherit;
+    font-size: 14px;
+    transition: border-color .16s ease, box-shadow .16s ease;
+}
+
+.job-form-grid input:focus,
+.job-form-grid select:focus,
+.job-form-grid textarea:focus,
+.job-requirement-picker select:focus {
+    outline: none;
+    border-color: #9187ed;
+    box-shadow: 0 0 0 3px rgba(117, 104, 232, .11);
+}
+
+.job-form-grid textarea {
+    min-height: 92px;
+    line-height: 1.55;
+}
+
+.job-upload-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 12px 14px;
+    border: 1px dashed #d5dae5;
+    border-radius: 10px;
+    background: #fbfcfe;
+}
+
+.job-upload-row input[type="file"] {
+    max-width: 250px;
+    font-size: 13px;
+}
+
+.job-upload-hint,
+.job-inline-status {
+    color: #64748b;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.job-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 16px;
+}
+
+.job-requirement-picker {
+    width: min(360px, 100%);
+}
+
+.job-requirement-picker select {
+    width: 100%;
+    min-height: 40px;
+    padding: 9px 11px;
+    border: 1px solid #e0e4eb;
+    border-radius: 9px;
+    background: #fff;
+}
+
+#jobRequirement,
+#roleTemplateSelect {
+    display: none !important;
+}
+
+@keyframes jobPanelIn {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 720px) {
+    .role-template-grid { grid-template-columns: 1fr; }
+    .role-template-card { min-height: 0; }
+    .job-template-columns, .job-form-grid { grid-template-columns: 1fr; }
+    .job-customize-heading { align-items: stretch; flex-direction: column; }
+    .job-requirement-card { padding: 21px 17px; }
+    .job-customize { padding: 17px; }
+}
+
+
+/* =========================================================
+   输入框
+========================================================= */
+
+textarea {
+    display: block;
+
+    width: 100%;
+
+    min-height: 130px;
+
+    resize: vertical;
+
+    border: 1px solid #d1d5db;
+
+    border-radius: 8px;
+
+    padding: 14px;
+
+    font-size: 15px;
+
+    line-height: 1.6;
+
+    outline: none;
+
+    font-family:
+        "Microsoft YaHei",
+        "PingFang SC",
+        Arial,
+        sans-serif;
+}
+
+textarea:focus {
+    border-color: #6366f1;
+}
+
+
+/* =========================================================
+   上传
+========================================================= */
+
+.upload-area {
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    width: 100%;
+
+    min-height: 190px;
+
+    padding: 30px 20px;
+
+    border: 2px dashed #c7d2fe;
+
+    border-radius: 12px;
+
+    text-align: center;
+
+    background: #f8faff;
+
+    cursor: pointer;
+}
+
+.upload-area:hover {
+    background: #f4f6ff;
+}
+
+.upload-icon {
+    font-size: 42px;
+
+    margin-bottom: 15px;
+}
+
+.upload-text {
+    font-size: 16px;
+
+    font-weight: bold;
+
+    margin-bottom: 8px;
+}
+
+.upload-tip {
+    font-size: 13px;
+
+    color: #6b7280;
+}
+
+#resumeFile {
+    display: none;
+}
+
+.file-info {
+    margin-top: 15px;
+
+    padding: 12px;
+
+    background: #f3f4f6;
+
+    border-radius: 8px;
+
+    display: none;
+
+    font-size: 14px;
+}
+
+
+/* =========================================================
+   按钮
+========================================================= */
+
+button {
+    border: none;
+
+    border-radius: 8px;
+
+    padding: 12px 25px;
+
+    font-size: 15px;
+
+    cursor: pointer;
+
+    font-family:
+        "Microsoft YaHei",
+        "PingFang SC",
+        Arial,
+        sans-serif;
+}
+
+.primary-button {
+    background: #4f46e5;
+
+    color: white;
+}
+
+.primary-button:hover {
+    background: #4338ca;
+}
+
+.primary-button:disabled {
+    background: #9ca3af;
+
+    cursor: not-allowed;
+}
+
+
+/* =========================================================
+   状态提示
+========================================================= */
+
+.status {
+    margin-top: 15px;
+
+    padding: 12px;
+
+    border-radius: 8px;
+
+    display: none;
+
+    font-size: 14px;
+}
+
+.status.success {
+    display: block;
+
+    background: #ecfdf5;
+
+    color: #047857;
+}
+
+.status.error {
+    display: block;
+
+    background: #fef2f2;
+
+    color: #dc2626;
+}
+
+
+/* =========================================================
+   简历
+========================================================= */
+
+.resume-result {
+    display: none;
+}
+
+.resume-text {
+    background: #f9fafb;
+
+    border: 1px solid #e5e7eb;
+
+    border-radius: 8px;
+
+    padding: 18px;
+
+    max-height: 350px;
+
+    overflow-y: auto;
+
+    white-space: pre-wrap;
+
+    line-height: 1.8;
+
+    font-size: 14px;
+}
+
+
+/* =========================================================
+   面试房间
+========================================================= */
+
+.interview-room {
+    display: none;
+
+    padding: 22px;
+}
+
+
+/* =========================================================
+   面试顶部
+========================================================= */
+
+.interview-header {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    margin-bottom: 18px;
+}
+
+.interview-header-left {
+    min-width: 0;
+}
+
+.interview-header-title {
+    font-size: 19px;
+
+    font-weight: 700;
+
+    margin-bottom: 6px;
+}
+
+.interview-status {
+    font-size: 13px;
+
+    color: #6b7280;
+}
+
+.interview-round {
+    display: inline-block;
+
+    padding: 6px 12px;
+
+    background: #eef2ff;
+
+    color: #4f46e5;
+
+    border-radius: 20px;
+
+    font-size: 13px;
+
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   核心三栏布局
+========================================================= */
+
+.interview-main {
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1.25fr)
+        minmax(260px, 0.85fr)
+        minmax(300px, 1fr);
+
+    gap: 14px;
+
+    min-height: 0;
+}
+
+
+/* =========================================================
+   第一栏：视频
+========================================================= */
+
+.video-panel {
+
+    background: #111827;
+
+    border-radius: 14px;
+
+    overflow: hidden;
+
+    position: relative;
+
+    min-height: 500px;
+
+    display: flex;
+
+    flex-direction: column;
+}
+
+.video-header {
+
+    position: absolute;
+
+    left: 16px;
+    right: 16px;
+
+    top: 14px;
+
+    z-index: 10;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    pointer-events: none;
+}
+
+.video-title {
+
+    color: white;
+
+    background:
+        rgba(17, 24, 39, 0.72);
+
+    padding: 6px 10px;
+
+    border-radius: 7px;
+
+    font-size: 13px;
+}
+
+.video-status {
+
+    color: #d1d5db;
+
+    background:
+        rgba(17, 24, 39, 0.72);
+
+    padding: 6px 10px;
+
+    border-radius: 7px;
+
+    font-size: 12px;
+}
+
+
+/* =========================================================
+   摄像头
+========================================================= */
+
+.camera-container {
+
+    width: 100%;
+
+    height: 100%;
+
+    min-height: 500px;
+
+    background: #111827;
+
+    position: relative;
+
+    overflow: hidden;
+}
+
+#cameraVideo {
+
+    width: 100%;
+
+    height: 100%;
+
+    display: block;
+
+    object-fit: cover;
+
+    transform: scaleX(-1);
+}
+
+.camera-off {
+
+    position: absolute;
+
+    inset: 0;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    color: #d1d5db;
+
+    font-size: 14px;
+
+    background: #111827;
+
+    z-index: 3;
+}
+
+
+/* =========================================================
+   视频上的视觉状态提示
+========================================================= */
+
+.vision-badges {
+
+    position: absolute;
+
+    top: 55px;
+
+    right: 16px;
+
+    z-index: 9;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: flex-end;
+
+    gap: 7px;
+
+    pointer-events: none;
+}
+
+.vision-badge {
+
+    padding: 7px 11px;
+
+    border-radius: 8px;
+
+    background:
+        rgba(17, 24, 39, 0.78);
+
+    color: #e5e7eb;
+
+    font-size: 12px;
+
+    line-height: 1;
+
+    backdrop-filter: blur(4px);
+
+    border: 1px solid
+        rgba(255, 255, 255, 0.08);
+}
+
+.vision-badge.person {
+    color: #ffffff;
+}
+
+.vision-badge.detected {
+    color: #d1fae5;
+}
+
+.vision-badge.not-detected {
+    color: #fca5a5;
+}
+
+
+/* =========================================================
+   视频底部视觉摘要
+========================================================= */
+
+.camera-result {
+
+    position: absolute;
+
+    left: 14px;
+
+    bottom: 14px;
+
+    padding: 8px 12px;
+
+    background:
+        rgba(17, 24, 39, 0.76);
+
+    border-radius: 8px;
+
+    font-size: 12px;
+
+    color: #e5e7eb;
+
+    line-height: 1.5;
+
+    z-index: 8;
+
+    max-width: calc(100% - 28px);
+
+    backdrop-filter: blur(4px);
+}
+
+
+/* =========================================================
+   第二栏：视觉状态
+========================================================= */
+
+.vision-panel {
+
+    background: #ffffff;
+
+    border: 1px solid #e5e7eb;
+
+    border-radius: 14px;
+
+    padding: 18px;
+
+    min-height: 500px;
+
+    overflow: hidden;
+
+    display: flex;
+
+    flex-direction: column;
+}
+
+.panel-heading {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    padding-bottom: 13px;
+
+    border-bottom: 1px solid #f0f1f3;
+
+    margin-bottom: 14px;
+}
+
+.panel-heading-left {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+}
+
+.panel-heading-icon {
+
+    width: 30px;
+
+    height: 30px;
+
+    border-radius: 8px;
+
+    background: #eef2ff;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 16px;
+}
+
+.panel-heading-title {
+
+    font-size: 15px;
+
+    font-weight: 700;
+
+    color: #374151;
+}
+
+.panel-heading-state {
+
+    font-size: 11px;
+
+    color: #9ca3af;
+}
+
+
+/* =========================================================
+   视觉状态大卡片
+========================================================= */
+
+.vision-main-state {
+
+    background: #f8fafc;
+
+    border: 1px solid #eef0f3;
+
+    border-radius: 10px;
+
+    padding: 13px;
+
+    margin-bottom: 12px;
+}
+
+.vision-main-label {
+
+    font-size: 11px;
+
+    color: #9ca3af;
+
+    margin-bottom: 5px;
+}
+
+.vision-main-value {
+
+    font-size: 16px;
+
+    font-weight: 700;
+
+    color: #047857;
+}
+
+
+/* =========================================================
+   新增：职业着装识别
+========================================================= */
+
+.clothing-state-card {
+
+    background: #f8fafc;
+
+    border: 1px solid #e5e7eb;
+
+    margin-bottom: 12px;
+}
+
+.clothing-main-value {
+
+    font-size: 15px;
+
+    font-weight: 700;
+
+    color: #374151;
+
+    line-height: 1.5;
+
+    word-break: break-word;
+}
+
+.clothing-main-value.detected {
+
+    color: #047857;
+}
+
+.clothing-main-value.unknown {
+
+    color: #9ca3af;
+}
+
+.clothing-main-value.warning {
+
+    color: #b45309;
+}
+
+
+/* =========================================================
+   视觉信息网格
+========================================================= */
+
+.vision-monitor-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 8px;
+}
+
+.vision-info-item {
+
+    background: #f9fafb;
+
+    border: 1px solid #f0f1f3;
+
+    border-radius: 8px;
+
+    padding: 10px;
+
+    min-width: 0;
+}
+
+.vision-info-label {
+
+    font-size: 11px;
+
+    color: #9ca3af;
+
+    margin-bottom: 4px;
+}
+
+.vision-info-value {
+
+    font-size: 13px;
+
+    color: #374151;
+
+    font-weight: 600;
+
+    white-space: nowrap;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+}
+
+.vision-info-value.normal {
+    color: #047857;
+}
+
+.vision-info-value.warning {
+    color: #b45309;
+}
+
+.vision-info-value.danger {
+    color: #dc2626;
+}
+
+.vision-info-value.neutral {
+    color: #6b7280;
+}
+
+
+/* =========================================================
+   视觉说明
+========================================================= */
+
+.vision-description {
+
+    margin-top: auto;
+
+    padding-top: 14px;
+
+    border-top: 1px solid #f0f1f3;
+
+    font-size: 11px;
+
+    color: #9ca3af;
+
+    line-height: 1.6;
+}
+
+
+/* =========================================================
+   第三栏：AI状态
+========================================================= */
+
+.ai-panel {
+
+    background: #ffffff;
+
+    border: 1px solid #e5e7eb;
+
+    border-radius: 14px;
+
+    padding: 18px;
+
+    min-height: 500px;
+
+    overflow: hidden;
+
+    display: flex;
+
+    flex-direction: column;
+}
+
+
+/* =========================================================
+   AI顶部
+========================================================= */
+
+.ai-panel-top {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    margin-bottom: 16px;
+}
+
+.ai-profile {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+}
+
+.ai-avatar {
+
+    width: 40px;
+
+    height: 40px;
+
+    border-radius: 50%;
+
+    background: #eef2ff;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 20px;
+}
+
+.ai-name {
+
+    font-size: 15px;
+
+    font-weight: 700;
+}
+
+.ai-role {
+
+    font-size: 11px;
+
+    color: #9ca3af;
+
+    margin-top: 2px;
+}
+
+.ai-state {
+
+    padding: 6px 10px;
+
+    border-radius: 20px;
+
+    background: #f3f4f6;
+
+    color: #6b7280;
+
+    font-size: 12px;
+
+    white-space: nowrap;
+}
+
+.ai-state.active {
+
+    background: #eef2ff;
+
+    color: #4f46e5;
+}
+
+.ai-state.listening {
+
+    background: #ecfdf5;
+
+    color: #047857;
+}
+
+.ai-state.thinking {
+
+    background: #fef3c7;
+
+    color: #92400e;
+}
+
+
+/* =========================================================
+   AI当前问题
+========================================================= */
+
+.ai-question-container {
+
+    background: #f8fafc;
+
+    border-radius: 10px;
+
+    padding: 14px;
+
+    border: 1px solid #eef0f3;
+}
+
+.ai-question-label {
+
+    font-size: 11px;
+
+    color: #9ca3af;
+
+    margin-bottom: 7px;
+}
+
+.ai-question {
+
+    font-size: 17px;
+
+    line-height: 1.6;
+
+    font-weight: 500;
+
+    color: #1f2937;
+
+    min-height: 82px;
+
+    max-height: 150px;
+
+    overflow-y: auto;
+}
+
+.phase-label {
+
+    display: inline-block;
+
+    margin-top: 10px;
+
+    padding: 5px 9px;
+
+    border-radius: 6px;
+
+    background: #eef2ff;
+
+    color: #4f46e5;
+
+    font-size: 11px;
+}
+
+
+/* =========================================================
+   AI流程
+========================================================= */
+
+.ai-process {
+
+    margin-top: 14px;
+
+    padding-top: 13px;
+
+    border-top: 1px solid #f0f1f3;
+}
+
+.process-title {
+
+    font-size: 11px;
+
+    color: #9ca3af;
+
+    margin-bottom: 8px;
+}
+
+.process-row {
+
+    display: flex;
+
+    gap: 5px;
+}
+
+.process-item {
+
+    flex: 1;
+
+    padding: 8px 4px;
+
+    text-align: center;
+
+    background: #f9fafb;
+
+    border-radius: 7px;
+
+    font-size: 10px;
+
+    color: #9ca3af;
+}
+
+.process-item.active {
+
+    background: #eef2ff;
+
+    color: #4f46e5;
+
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   AI底部提示
+========================================================= */
+
+.ai-current-tip {
+
+    margin-top: auto;
+
+    padding: 12px;
+
+    background: #f8fafc;
+
+    border-radius: 9px;
+
+    color: #6b7280;
+
+    font-size: 12px;
+
+    line-height: 1.6;
+}
+
+
+/* =========================================================
+   隐藏原thinking
+========================================================= */
+
+.thinking {
+    display: none;
+}
+
+
+/* =========================================================
+   最底部实时识别
+========================================================= */
+
+.transcript-panel {
+
+    margin-top: 14px;
+
+    background: #ffffff;
+
+    border: 1px solid #e5e7eb;
+
+    border-radius: 14px;
+
+    padding: 14px 16px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    min-height: 0;
+}
+
+.transcript-header {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    margin-bottom: 8px;
+}
+
+.transcript-title {
+
+    font-size: 14px;
+
+    font-weight: 700;
+}
+
+.transcript-state {
+
+    font-size: 11px;
+
+    color: #9ca3af;
+}
+
+.transcript-box {
+
+    min-height: 60px;
+
+    padding: 12px 14px;
+
+    background: #f9fafb;
+
+    border-radius: 9px;
+
+    color: #374151;
+
+    line-height: 1.7;
+
+    font-size: 15px;
+
+    white-space: pre-wrap;
+
+    overflow-y: auto;
+}
+
+.transcript-box.interim {
+
+    color: #6b7280;
+}
+
+
+/* =========================================================
+   隐藏原语音区域
+========================================================= */
+
+.voice-panel {
+    display: none;
+}
+
+.voice-status,
+.voice-tip,
+.mic-circle,
+.live-answer,
+.asr-interim {
+    display: none;
+}
+
+
+/* =========================================================
+   面试单屏布局
+========================================================= */
+
+body.interview-active {
+
+    overflow: hidden;
+}
+
+body.interview-active .header {
+
+    height: 58px;
+
+    min-height: 58px;
+
+    padding: 0 28px;
+}
+
+body.interview-active .container {
+
+    width: 100%;
+
+    max-width: none;
+
+    height: calc(100vh - 58px);
+
+    margin: 0;
+
+    padding: 10px 18px 12px;
+}
+
+body.interview-active .interview-room {
+
+    height: 100%;
+
+    min-height: 0;
+
+    margin: 0;
+
+    padding: 0;
+
+    display: flex;
+
+    flex-direction: column;
+
+    overflow: hidden;
+
+    background: transparent;
+
+    box-shadow: none;
+}
+
+body.interview-active .interview-header {
+
+    flex: 0 0 46px;
+
+    min-height: 46px;
+
+    margin-bottom: 8px;
+}
+
+
+/*
+   上半部分三栏
+*/
+
+body.interview-active .interview-main {
+
+    flex: 1 1 auto;
+
+    height: auto;
+
+    min-height: 0;
+
+    grid-template-columns:
+        minmax(0, 1.25fr)
+        minmax(260px, 0.85fr)
+        minmax(300px, 1fr);
+
+    gap: 12px;
+
+    overflow: hidden;
+}
+
+
+/*
+   三栏高度统一
+*/
+
+body.interview-active .video-panel,
+body.interview-active .vision-panel,
+body.interview-active .ai-panel {
+
+    min-height: 0;
+
+    height: 100%;
+}
+
+
+/*
+   视频
+*/
+
+body.interview-active .video-panel {
+
+    overflow: hidden;
+}
+
+body.interview-active .camera-container {
+
+    min-height: 0;
+
+    height: 100%;
+}
+
+body.interview-active #cameraVideo {
+
+    object-fit: cover;
+}
+
+
+/*
+   视觉栏
+*/
+
+body.interview-active .vision-panel {
+
+    padding: 14px;
+
+    overflow: hidden;
+}
+
+body.interview-active .vision-monitor-grid {
+
+    gap: 6px;
+}
+
+body.interview-active .vision-info-item {
+
+    padding: 8px;
+}
+
+body.interview-active .vision-description {
+
+    padding-top: 10px;
+}
+
+
+/*
+   AI栏
+*/
+
+body.interview-active .ai-panel {
+
+    padding: 14px;
+
+    overflow: hidden;
+}
+
+body.interview-active .ai-question {
+
+    min-height: 65px;
+
+    max-height: 120px;
+
+    font-size: 15px;
+}
+
+body.interview-active .ai-question-container {
+
+    padding: 11px;
+}
+
+body.interview-active .ai-process {
+
+    margin-top: 10px;
+
+    padding-top: 10px;
+}
+
+
+/*
+   底部识别框
+*/
+
+body.interview-active .transcript-panel {
+
+    flex: 0 0 31%;
+
+    height: 31%;
+
+    min-height: 130px;
+
+    margin-top: 10px;
+
+    overflow: hidden;
+}
+
+body.interview-active .transcript-box {
+
+    flex: 1;
+
+    min-height: 0;
+
+    overflow-y: auto;
+}
+
+
+/* =========================================================
+   较矮笔记本
+========================================================= */
+
+@media (max-height: 800px) and (min-width: 901px) {
+
+    body.interview-active .header {
+
+        height: 52px;
+
+        min-height: 52px;
+    }
+
+    body.interview-active .container {
+
+        height: calc(100vh - 52px);
+
+        padding: 7px 14px 8px;
+    }
+
+    body.interview-active .interview-header {
+
+        flex-basis: 40px;
+
+        min-height: 40px;
+
+        margin-bottom: 6px;
+    }
+
+    body.interview-active .interview-main {
+
+        gap: 9px;
+    }
+
+    body.interview-active .video-panel,
+    body.interview-active .vision-panel,
+    body.interview-active .ai-panel {
+
+        border-radius: 11px;
+    }
+
+    body.interview-active .vision-panel,
+    body.interview-active .ai-panel {
+
+        padding: 10px;
+    }
+
+    body.interview-active .ai-question {
+
+        min-height: 55px;
+
+        max-height: 95px;
+
+        font-size: 14px;
+    }
+
+    body.interview-active .transcript-panel {
+
+        flex-basis: 30%;
+
+        height: 30%;
+
+        min-height: 110px;
+
+        margin-top: 7px;
+
+        padding: 10px 12px;
+    }
+
+    body.interview-active .transcript-box {
+
+        font-size: 14px;
+
+        padding: 9px 11px;
+    }
+
+    .clothing-main-value {
+
+        font-size: 13px;
+    }
+}
+
+
+/* =========================================================
+   手机/窄屏
+========================================================= */
+
+@media (max-width: 1100px) and (min-width: 901px) {
+
+    body.interview-active .interview-main {
+
+        grid-template-columns:
+            minmax(0, 1.1fr)
+            minmax(230px, 0.8fr)
+            minmax(260px, 0.9fr);
+    }
+
+    .vision-info-value {
+
+        font-size: 11px;
+    }
+
+    .ai-question {
+
+        font-size: 14px;
+    }
+}
+
+
+@media (max-width: 900px) {
+
+    body.interview-active {
+
+        overflow: auto;
+    }
+
+    body.interview-active .container {
+
+        height: auto;
+
+        min-height: calc(100vh - 58px);
+
+        padding: 10px 12px 20px;
+    }
+
+    body.interview-active .interview-room {
+
+        height: auto;
+
+        overflow: visible;
+    }
+
+    body.interview-active .interview-header {
+
+        height: auto;
+
+        min-height: auto;
+    }
+
+    body.interview-active .interview-main {
+
+        display: grid;
+
+        grid-template-columns: 1fr;
+
+        height: auto;
+
+        overflow: visible;
+    }
+
+    body.interview-active .video-panel,
+    body.interview-active .vision-panel,
+    body.interview-active .ai-panel {
+
+        height: 360px;
+
+        min-height: 360px;
+    }
+
+    body.interview-active .camera-container {
+
+        height: 100%;
+    }
+
+    body.interview-active .transcript-panel {
+
+        height: 240px;
+
+        min-height: 240px;
+
+        flex: none;
+    }
+}
+
+
+/* =========================================================
+   最终结果
+========================================================= */
+
+.final-result {
+
+    display: none;
+}
+
+.recommendation {
+
+    display: inline-block;
+
+    padding: 8px 18px;
+
+    border-radius: 20px;
+
+    background: #eef2ff;
+
+    color: #4338ca;
+
+    font-weight: bold;
+
+    margin-bottom: 20px;
+}
+
+.score-row {
+
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+
+    margin-bottom: 20px;
+}
+
+.score-box {
+
+    background: #f9fafb;
+
+    border-radius: 10px;
+
+    padding: 20px;
+
+    text-align: center;
+}
+
+.score-caption {
+    color: #64748b;
+    font-size: 13px;
+    margin-top: 6px;
+}
+
+.evaluation-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.evaluation-item {
+    background: #f9fafb;
+    border-radius: 8px;
+    padding: 13px 15px;
+    line-height: 1.7;
+}
+
+.evaluation-item-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-weight: 600;
+}
+
+.evaluation-item-meta {
+    color: #64748b;
+    font-size: 13px;
+    margin-top: 5px;
+    white-space: pre-wrap;
+}
+
+.evaluation-bar {
+    height: 7px;
+    margin-top: 9px;
+    border-radius: 99px;
+    background: #e2e8f0;
+    overflow: hidden;
+}
+
+.evaluation-bar-fill {
+    height: 100%;
+    border-radius: inherit;
+    background: #4f46e5;
+}
+
+.evaluation-note {
+    color: #64748b;
+    font-size: 13px;
+    margin-top: 10px;
+    line-height: 1.7;
+}
+
+.result-disclosure {
+    margin-top: 16px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    background: #fff;
+}
+
+.result-disclosure > summary,
+.result-subdisclosure > summary {
+    cursor: pointer;
+    padding: 14px 16px;
+    font-weight: 650;
+    color: #1e293b;
+}
+
+.disclosure-content {
+    padding: 0 16px 16px;
+}
+
+.warning-summary {
+    border-left: 4px solid #f59e0b;
+    padding: 10px 13px;
+    background: #fffbeb;
+    border-radius: 6px;
+    margin-bottom: 10px;
+    line-height: 1.6;
+}
+
+.result-subdisclosure {
+    margin-top: 12px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.score-number {
+
+    font-size: 32px;
+
+    font-weight: bold;
+
+    margin-top: 8px;
+}
+
+.result-section {
+
+    margin-top: 20px;
+}
+
+.result-section-title {
+
+    font-size: 16px;
+
+    font-weight: bold;
+
+    margin-bottom: 10px;
+}
+
+.result-text {
+
+    background: #f9fafb;
+
+    border-radius: 8px;
+
+    padding: 15px;
+
+    line-height: 1.8;
+
+    white-space: pre-wrap;
+}
+
+
+@media (max-width: 768px) {
+
+    .header {
+
+        padding: 0 20px;
+    }
+
+    .logo {
+
+        font-size: 18px;
+    }
+
+    .logo span {
+
+        display: none;
+    }
+
+    .container {
+
+        max-width: calc(100% - 24px);
+
+        margin: 20px auto;
+    }
+
+    .card {
+
+        padding: 18px;
+    }
+
+    .score-row {
+
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .evaluation-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+/* =========================================================
+   统一视觉系统：设置页、资料上传与实时面试
+========================================================= */
+
+:root {
+    --ui-ink: #20283a;
+    --ui-muted: #758095;
+    --ui-line: #e8ebf2;
+    --ui-accent: #6d61df;
+    --ui-accent-dark: #584bc9;
+    --ui-soft: #f5f6fb;
+    --ui-success: #16876b;
+}
+
+body {
+    background:
+        radial-gradient(ellipse at 10% 0%, rgba(119, 105, 224, .055), transparent 31%),
+        #f5f6fa;
+    color: var(--ui-ink);
+}
+
+.header {
+    height: 66px;
+    padding: 0 max(28px, calc((100vw - 1280px) / 2));
+    background: rgba(255, 255, 255, .9);
+    border-bottom: 1px solid rgba(226, 230, 239, .9);
+    box-shadow: 0 2px 12px rgba(36, 44, 64, .025);
+    backdrop-filter: blur(16px);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    font-size: 15px;
+}
+
+.brand-mark {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 12px;
+    background: linear-gradient(145deg, #8074eb, #5d50ce);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 800;
+    box-shadow: 0 6px 15px rgba(99, 83, 207, .23);
+}
+
+.brand-copy { display: flex; flex-direction: column; gap: 2px; }
+.brand-copy strong { font-size: 14px; letter-spacing: .01em; }
+.brand-copy span { color: #9aa2b2; font-size: 9px; letter-spacing: .11em; }
+
+.container {
+    width: min(1240px, calc(100% - 48px));
+    max-width: none;
+    margin: 34px auto 54px;
+}
+
+.title { margin-bottom: 24px; }
+.page-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 9px;
+    color: #7770c5;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .08em;
+}
+.eyebrow-dot, .live-indicator {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #7a6ee7;
+    box-shadow: 0 0 0 4px rgba(122, 110, 231, .12);
+}
+.title h1 { color: #20283a; font-size: clamp(25px, 3vw, 31px); letter-spacing: -.035em; }
+.title p { color: #798397; font-size: 14px; line-height: 1.6; }
+
+.card {
+    border: 1px solid #e9ecf2;
+    border-radius: 17px;
+    box-shadow: 0 10px 30px rgba(32, 40, 58, .045);
+    padding: 25px 27px;
+    transition: box-shadow .2s ease, border-color .2s ease;
+}
+.setup-card { animation: setupCardIn .36s ease both; }
+.resume-setup-card { animation-delay: .04s; }
+.media-setup-card { animation-delay: .08s; }
+.interview-launch-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 22px;
+    background: linear-gradient(115deg, #fff, #faf9ff);
+}
+.card-title { color: #293247; }
+
+.section-heading, .launch-copy {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+.section-heading { margin-bottom: 19px; }
+.section-heading .card-title, .launch-copy .card-title { margin: 0 0 4px; font-size: 17px; }
+.section-heading p, .launch-copy p { margin: 0; color: #80899a; font-size: 12px; line-height: 1.6; }
+.compact-heading { margin-bottom: 14px; }
+.section-icon {
+    display: grid;
+    place-items: center;
+    flex: 0 0 38px;
+    height: 38px;
+    border-radius: 12px;
+    color: #6257d4;
+    background: #f0efff;
+    font-size: 18px;
+    font-weight: 700;
+}
+.image-icon { color: #148a7a; background: #eaf8f5; }
+.launch-icon { color: #fff; background: linear-gradient(145deg, #8074eb, #5d50ce); }
+.optional-tag {
+    vertical-align: middle;
+    margin-left: 5px;
+    padding: 3px 7px;
+    border-radius: 20px;
+    background: #f2f4f8;
+    color: #818b9d;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.resume-mode-tabs {
+    display: inline-flex;
+    gap: 4px;
+    padding: 4px;
+    margin: 0 0 17px;
+    border: 1px solid #e9ebf2;
+    border-radius: 11px;
+    background: #f6f7fa;
+}
+.resume-mode-button {
+    padding: 9px 15px;
+    border-radius: 8px;
+    background: transparent;
+    color: #798296;
+    font-size: 13px;
+    transition: color .16s ease, background .16s ease, box-shadow .16s ease;
+}
+.resume-mode-button:hover { background: #eeeff5; color: #404960; }
+.resume-mode-button.active {
+    color: #554bc4;
+    background: #fff;
+    box-shadow: 0 2px 7px rgba(34, 42, 62, .09);
+}
+
+.upload-area {
+    position: relative;
+    min-height: 172px;
+    border: 1.5px dashed #c9c5ef;
+    border-radius: 14px;
+    background: linear-gradient(140deg, #fbfaff, #f8faff);
+    transition: border-color .18s ease, background .18s ease, transform .18s ease;
+}
+.upload-area:hover {
+    transform: translateY(-1px);
+    border-color: #8e84e6;
+    background: #f6f4ff;
+}
+.upload-icon {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    margin-bottom: 12px;
+    border-radius: 15px;
+    color: #675cd7;
+    background: #eeedff;
+    font-size: 24px;
+}
+.upload-text { margin-bottom: 6px; color: #303950; font-size: 15px; }
+.upload-tip { max-width: 560px; color: #8790a1; line-height: 1.55; }
+.file-info { border: 1px solid #e6e9f0; background: #fafbfe; color: #586277; }
+
+.consent-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 14px;
+    color: #798397;
+    font-size: 12px;
+    line-height: 1.65;
+}
+.consent-row input { flex: 0 0 auto; margin: 3px 0 0; accent-color: #6d61df; }
+.upload-actions { margin-top: 16px; }
+
+.primary-button {
+    border-radius: 10px;
+    padding: 11px 18px;
+    background: linear-gradient(135deg, #7669e6, #5e52cc);
+    box-shadow: 0 5px 12px rgba(99, 83, 207, .15);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 650;
+    transition: transform .16s ease, box-shadow .16s ease, filter .16s ease;
+}
+.primary-button:hover:not(:disabled) {
+    transform: translateY(-1px);
+    background: linear-gradient(135deg, #6c60dc, #5549c1);
+    box-shadow: 0 8px 18px rgba(99, 83, 207, .23);
+}
+.primary-button:active:not(:disabled) { transform: translateY(0); }
+.primary-button:disabled { box-shadow: none; opacity: .54; }
+.secondary-button {
+    border: 1px solid #e2e6ee;
+    border-radius: 10px;
+    padding: 10px 16px;
+    background: #f8f9fc;
+    color: #606b80;
+    font-size: 13px;
+    font-weight: 600;
+    transition: border-color .16s ease, background .16s ease, transform .16s ease;
+}
+.secondary-button:hover { transform: translateY(-1px); border-color: #d5d2f3; background: #f4f2ff; color: #5b50c6; }
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, .upload-area:focus-visible {
+    outline: 3px solid rgba(109, 97, 223, .25);
+    outline-offset: 2px;
+}
+
+.resume-input-mode {
+    margin-top: 7px;
+    padding: 19px;
+    border: 1px solid #eceef4;
+    border-radius: 12px;
+    background: #fbfcfe;
+    animation: setupCardIn .2s ease both;
+}
+.resume-input-mode > label { display: block; margin-bottom: 7px; color: #505b70; font-size: 13px; font-weight: 650; }
+.resume-input-mode > input {
+    width: 100%;
+    min-height: 43px;
+    padding: 10px 12px;
+    border: 1px solid #e0e4eb;
+    border-radius: 9px;
+    background: #fff;
+}
+.resume-input-mode p { color: #858ea0; font-size: 12px; line-height: 1.6; }
+.resume-input-mode button { margin-top: 6px; }
+.manual-resume-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
+    gap: 13px;
+}
+#resumeManualMode label { color: #505b70; font-size: 12px; font-weight: 600; }
+#resumeManualMode input, #resumeManualMode select {
+    min-height: 40px;
+    border: 1px solid #e0e4eb !important;
+    border-radius: 9px !important;
+    background: #fff;
+}
+#resumeManualMode > div:not(.manual-resume-grid) { margin-top: 14px !important; }
+#resumeManualMode textarea { border-color: #e0e4eb; border-radius: 9px; }
+#submitManualResumeButton { margin-top: 14px !important; }
+.status { border: 1px solid transparent; border-radius: 10px; }
+.status.success { border-color: #d1eee4; background: #f0fbf7; color: #16876b; }
+.status.error { border-color: #f5d8dc; background: #fff6f7; color: #bd5260; }
+.resume-text { border-color: #e9ecf2; border-radius: 11px; background: #fafbfe; color: #465168; }
+
+.media-upload-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(190px, .7fr);
+    gap: 12px;
+    align-items: center;
+}
+.media-upload-grid input[type="file"] {
+    width: 100%;
+    min-height: 43px;
+    padding: 9px 11px;
+    border: 1px solid #e3e7ee;
+    border-radius: 9px;
+    background: #fbfcfe;
+    color: #657087;
+    font-size: 12px;
+}
+.media-upload-grid select {
+    width: 100%;
+    min-height: 43px;
+    padding: 9px 11px;
+    border: 1px solid #e3e7ee;
+    border-radius: 9px;
+    background: #fff;
+    color: #4d5870;
+    font-size: 13px;
+}
+.media-consent-row { margin-top: 12px; }
+.media-action-row { display: flex; align-items: center; gap: 13px; margin-top: 12px; }
+.inline-feedback { color: #748095; font-size: 12px; line-height: 1.5; }
+.interview-launch-card .card-title { margin-bottom: 4px; }
+.interview-launch-card #startInterviewButton { flex: 0 0 auto; min-width: 170px; padding: 13px 19px; }
+
+.interview-room { border-color: #e6e9f0; border-radius: 18px; }
+.interview-header {
+    padding: 12px 16px;
+    border: 1px solid #e9ebf2;
+    border-radius: 13px;
+    background: rgba(255, 255, 255, .92);
+}
+.interview-heading-line { display: flex; align-items: center; gap: 11px; }
+.live-indicator { position: relative; background: #20a57d; box-shadow: 0 0 0 4px rgba(32, 165, 125, .12); }
+.interview-header-title { margin-bottom: 0; color: #273148; font-size: 16px; letter-spacing: -.01em; }
+.interview-status { color: #8790a1; font-size: 11px; }
+.interview-header-right { text-align: right; }
+.interview-round {
+    padding: 6px 11px;
+    border: 1px solid #e7e4fb;
+    background: #f4f2ff;
+    color: #5f54c9;
+    font-size: 11px;
+}
+.interview-main { gap: 13px; }
+.video-panel {
+    border: 1px solid #30384b;
+    border-radius: 16px;
+    background: #151b2a;
+    box-shadow: 0 10px 24px rgba(20, 27, 43, .13);
+}
+.camera-container, .camera-off { background: #151b2a; }
+.video-title, .video-status {
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 9px;
+    background: rgba(23, 29, 44, .76);
+    backdrop-filter: blur(12px);
+}
+.video-title { padding: 8px 11px; font-weight: 600; }
+.video-status { padding: 8px 10px; }
+.vision-panel, .ai-panel {
+    border-color: #e7eaf1;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 8px 22px rgba(30, 41, 59, .045);
+}
+.panel-heading { border-bottom-color: #edf0f5; }
+.panel-heading-icon { border-radius: 10px; background: #f0efff; color: #6257d4; }
+.panel-heading-title { color: #303950; font-size: 13px; }
+.panel-heading-state { padding: 5px 8px; border-radius: 20px; background: #f5f6f9; color: #778196; }
+.vision-main-state, .vision-info-item, .ai-question-container, .ai-current-tip, .transcript-box {
+    border-color: #eceef4;
+    border-radius: 11px;
+    background: #f8f9fc;
+}
+.vision-main-label, .vision-info-label, .ai-question-label, .process-title { color: #8b94a5; }
+.vision-main-value { color: var(--ui-success); }
+.clothing-state-card { background: #fbfbfe; }
+.vision-description { color: #8b94a5; }
+.ai-avatar { border: 1px solid #e8e5fc; background: linear-gradient(145deg, #f2f0ff, #f9f8ff); }
+.ai-name { color: #293349; }
+.ai-role { color: #8992a3; }
+.ai-state { border: 1px solid #e9ebf1; background: #f7f8fa; }
+.ai-state.active { background: #f1efff; color: #5d52ca; }
+.ai-state.listening { background: #edfaf5; color: #16876b; }
+.ai-state.thinking { background: #fff8e8; color: #a57424; }
+.ai-question-container { background: linear-gradient(145deg, #f8f8ff, #fafbfe); }
+.ai-question { color: #283249; }
+.phase-label, .process-item.active { background: #f0efff; color: #5e53cd; }
+.process-item { border: 1px solid #eceef3; background: #fafbfc; border-radius: 8px; }
+.transcript-panel {
+    border-color: #e7eaf1;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, .97);
+    box-shadow: 0 8px 22px rgba(30, 41, 59, .045);
+}
+.transcript-title { color: #303950; }
+.transcript-state { color: #8590a2; }
+
+.final-result { border-color: #e7eaf1; }
+.result-icon { color: #16876b; background: #eaf8f3; }
+.score-box {
+    border: 1px solid #e9ecf2;
+    border-radius: 13px;
+    background: linear-gradient(150deg, #fff, #fafbfe);
+    color: #566176;
+    transition: transform .18s ease, box-shadow .18s ease;
+}
+.score-box:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(32,40,58,.06); }
+.score-number { color: #302b70; font-size: 34px; letter-spacing: -.04em; }
+.score-caption { color: #8790a1; font-size: 11px; line-height: 1.5; }
+.recommendation { border: 1px solid #e8e5fb; background: #f4f2ff; color: #5b50c6; font-size: 12px; }
+.result-section-title { color: #303950; }
+.result-text, .evaluation-item {
+    border: 1px solid #eceef4;
+    border-radius: 11px;
+    background: #f9fafe;
+    color: #505b71;
+}
+.evaluation-item { transition: border-color .16s ease, box-shadow .16s ease; }
+.evaluation-item:hover { border-color: #d9d6f3; box-shadow: 0 5px 14px rgba(33,42,65,.04); }
+.evaluation-item-meta, .evaluation-note { color: #7c8799; }
+.evaluation-bar { background: #e9eaf2; }
+.evaluation-bar-fill { background: linear-gradient(90deg, #8c80ec, #665ad5); }
+.result-disclosure { border-color: #e8ebf2; border-radius: 12px; box-shadow: 0 3px 10px rgba(32,40,58,.025); }
+.result-disclosure > summary, .result-subdisclosure > summary { color: #39445b; transition: color .15s ease; }
+.result-disclosure > summary:hover, .result-subdisclosure > summary:hover { color: #5d52ca; }
+.warning-summary { border-left-color: #e5aa4f; border-radius: 9px; background: #fff9ef; color: #795e32; }
+
+@keyframes setupCardIn {
+    from { opacity: 0; transform: translateY(7px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 768px) {
+    .header { height: 60px; padding: 0 16px; }
+    .brand-copy span { display: none; }
+    .container { width: calc(100% - 24px); margin: 22px auto 36px; }
+    .card, .job-requirement-card { padding: 19px 16px; border-radius: 14px; }
+    .resume-mode-tabs { display: flex; width: 100%; }
+    .resume-mode-button { flex: 1; padding: 9px 7px; font-size: 12px; }
+    .media-upload-grid { grid-template-columns: 1fr; }
+    .score-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .interview-launch-card { align-items: stretch; flex-direction: column; }
+    .interview-launch-card #startInterviewButton { width: 100%; }
+    .interview-header { align-items: flex-start; gap: 10px; padding: 10px 12px; }
+    .interview-header-right .interview-status { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+
+/* Refinements requested after reviewing the interview-room screenshot */
+.brand-mark { width: 43px; height: 43px; border-radius: 14px; font-size: 17px; }
+.brand-copy strong { font-size: 21px; line-height: 1.2; letter-spacing: -.025em; }
+.brand-copy span { font-size: 10px; letter-spacing: .12em; }
+.title h1 { font-size: 20px; }
+.title p { font-size: 13px; }
+
+.job-step-number,
+.section-icon {
+    color: #6258d4;
+    background: #f0efff;
+}
+.job-step-number { flex-basis: 42px; width: 42px; height: 42px; border-radius: 13px; }
+.job-step-number svg,
+.section-icon svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.section-icon { flex-basis: 42px; height: 42px; border-radius: 13px; }
+.image-icon, .launch-icon, .result-icon { color: #6258d4; background: #f0efff; }
+
+body.interview-active .header {
+    height: 64px !important;
+    min-height: 64px !important;
+    padding: 0 30px !important;
+}
+body.interview-active .container {
+    height: calc(100vh - 64px) !important;
+    padding: 12px 22px 14px !important;
+}
+body.interview-active .interview-header {
+    flex: 0 0 50px !important;
+    min-height: 50px !important;
+    margin-bottom: 10px !important;
+    padding: 10px 18px;
+}
+body.interview-active .interview-main {
+    flex: 0 0 60% !important;
+    height: 60% !important;
+    grid-template-columns: minmax(0, 1fr) minmax(280px, .93fr) minmax(320px, 1.05fr) !important;
+    gap: 16px !important;
+}
+body.interview-active .video-panel,
+body.interview-active .vision-panel,
+body.interview-active .ai-panel {
+    border-radius: 17px;
+}
+body.interview-active .video-header { left: 18px; right: 18px; top: 17px; }
+body.interview-active .vision-panel,
+body.interview-active .ai-panel { padding: 16px; }
+body.interview-active .panel-heading { padding-bottom: 11px; margin-bottom: 11px; }
+body.interview-active .panel-heading-icon { width: 34px; height: 34px; }
+body.interview-active .panel-heading-title { font-size: 14px; }
+body.interview-active .panel-heading-state { font-size: 11px; }
+body.interview-active .vision-main-state { padding: 10px 11px; margin-bottom: 8px; }
+body.interview-active .vision-main-label,
+body.interview-active .vision-info-label { font-size: 11px; }
+body.interview-active .vision-main-value,
+body.interview-active .clothing-main-value { font-size: 15px; }
+body.interview-active .vision-monitor-grid { gap: 7px; }
+body.interview-active .vision-info-item { padding: 8px 9px; }
+body.interview-active .vision-info-value { font-size: 13px; }
+body.interview-active .vision-description { padding-top: 8px; font-size: 10px; line-height: 1.5; }
+body.interview-active .ai-panel-top { margin-bottom: 10px; }
+body.interview-active .ai-avatar { width: 42px; height: 42px; }
+body.interview-active .ai-name { font-size: 15px; }
+body.interview-active .ai-role { font-size: 11px; }
+body.interview-active .ai-question-container { padding: 10px; }
+body.interview-active .ai-question-label { font-size: 11px; margin-bottom: 5px; }
+body.interview-active .ai-question { min-height: 45px; max-height: 70px; font-size: 14px; line-height: 1.5; }
+body.interview-active .phase-label { margin-top: 7px; padding: 4px 8px; }
+body.interview-active .ai-process { margin-top: 9px; padding-top: 9px; }
+body.interview-active .process-item { padding: 7px 3px; font-size: 10px; }
+body.interview-active .ai-current-tip { padding: 6px 9px; font-size: 10px; }
+body.interview-active #answerTimerPanel {
+    margin: 4px auto !important;
+    padding: 5px 9px !important;
+    border-color: #e7e8f4 !important;
+    border-radius: 12px !important;
+    background: linear-gradient(145deg, #f8f8ff, #fff) !important;
+}
+body.interview-active #answerTimerLabel { margin-bottom: 2px !important; font-size: 12px !important; }
+body.interview-active #answerTimerValue { font-size: 23px !important; }
+body.interview-active #answerTimerHint { margin-top: 2px !important; font-size: 10px !important; }
+body.interview-active .transcript-panel {
+    flex: 1 1 0 !important;
+    height: auto !important;
+    min-height: 155px !important;
+    margin-top: 12px !important;
+    padding: 13px 17px !important;
+}
+body.interview-active .transcript-header { margin-bottom: 10px; }
+body.interview-active .transcript-title { font-size: 14px; }
+body.interview-active .transcript-state { font-size: 11px; }
+body.interview-active .transcript-box {
+    min-height: 0;
+    padding: 13px 15px;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+@media (max-width: 1100px) and (min-width: 901px) {
+    body.interview-active .interview-main {
+        grid-template-columns: minmax(0, .92fr) minmax(250px, .9fr) minmax(290px, 1.05fr) !important;
+    }
+}
+
+@media (max-height: 720px) and (min-width: 901px) {
+    body.interview-active .interview-main { flex-basis: 57% !important; height: 57% !important; }
+    body.interview-active .vision-panel, body.interview-active .ai-panel { padding: 11px; }
+    body.interview-active .vision-description { display: none; }
+    body.interview-active .transcript-panel { min-height: 135px !important; }
+}
+
+@media (max-width: 900px) {
+    body.interview-active .header { height: 60px !important; min-height: 60px !important; padding: 0 16px !important; }
+    body.interview-active .container { height: auto !important; padding: 10px 12px 20px !important; }
+    body.interview-active .interview-main { display: grid !important; grid-template-columns: 1fr !important; flex: none !important; height: auto !important; }
+    body.interview-active .interview-header { flex: none !important; }
+    body.interview-active .transcript-panel { flex: none !important; height: 230px !important; min-height: 190px !important; }
+}
+
+body.interview-active .ai-panel {
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: #d7d9e6 transparent;
+}
+body.interview-active .ai-panel > .ai-question-container,
+body.interview-active .ai-panel > .ai-process,
+body.interview-active .ai-panel > .ai-current-tip,
+body.interview-active .ai-panel > #answerTimerPanel,
+body.interview-active .ai-panel > #answerActionDock { flex-shrink: 0; }
+body.interview-active .ai-panel-top {
+    position: sticky;
+    top: -1px;
+    z-index: 6;
+    flex: 0 0 auto;
+    padding: 2px 0 11px;
+    margin: 0 0 10px !important;
+    border-bottom: 1px solid #edf0f5;
+    background: #fff;
+}
+.ai-panel-title-row { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.ai-panel-title-icon {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    flex: 0 0 34px;
+    border-radius: 10px;
+    background: #f0efff;
+    color: #6258d4;
+    font-size: 11px;
+    font-weight: 750;
+    letter-spacing: -.04em;
+}
+.ai-panel-title { color: #303950; font-size: 14px; font-weight: 700; letter-spacing: -.01em; }
+body.interview-active #answerActionDock.is-visible {
+    padding-top: 7px;
+    background: linear-gradient(to bottom, rgba(255,255,255,0), #fff 26%);
+}
+body.interview-active #answerActionDock {
+    position: sticky !important;
+    bottom: 0 !important;
+    z-index: 5;
+    flex: 0 0 auto;
+    width: 100%;
+}
+body.interview-active #endAnswerButton {
+    position: relative !important;
+    width: 100% !important;
+    margin-top: 0 !important;
+    border: 1px solid #f4c7cc !important;
+    background: #c94858 !important;
+    box-shadow: 0 5px 14px rgba(154,43,58,.16);
+}
+body.interview-active #endAnswerButton:hover:not(:disabled) { background: #b73e4d !important; }
+
+</style>
+
+</head>
+
+<body>
+
+<!-- =====================================================
+     顶部
+===================================================== -->
+
+<div class="header">
+<div class="logo">
+    <div class="brand-mark" aria-hidden="true">家</div>
+    <div class="brand-copy">
+        <strong>智慧家政 AI 面试官</strong>
+        <span>SMART HOUSEKEEPING INTERVIEW</span>
+    </div>
+</div>
+</div>
+
+<div class="container">
+
+<!-- =====================================================
+     准备页面
+===================================================== -->
+
+<div id="setupPage">
+
+<div class="title">
+<div class="page-eyebrow"><span class="eyebrow-dot"></span>候选人评估工作台</div>
+<h1>面试准备阶段</h1>
+<p>选择招聘需求，上传候选人资料，系统将据此生成个性化面试。</p>
+</div>
+
+<div class="card job-requirement-card">
+
+<div class="job-step-heading">
+    <div class="job-step-number" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18M10 12v2h4v-2"/></svg></div>
+    <div>
+        <div class="card-title">选择岗位类型</div>
+        <p>选择岗位查看标准模板，再补充本次招聘条件。</p>
+    </div>
+</div>
+<div id="roleTemplateChoices" class="role-template-grid" aria-label="岗位类型"></div>
+<textarea id="jobRequirement" hidden></textarea>
+
+<div id="roleTemplateDetails" class="job-template-detail" aria-live="polite"></div>
+
+<section class="job-customize">
+    <div class="job-customize-heading">
+        <div>
+            <h3>补充本次招聘条件</h3>
+            <p>已保存的职位可以重复用于多位候选人；修改并保存会创建新版本。</p>
+        </div>
+        <div class="job-requirement-picker">
+            <label class="job-file-label" for="savedJobRequirementSelect">载入已保存职位</label>
+            <select id="savedJobRequirementSelect"><option value="">新建职位需求</option></select>
+        </div>
+    </div>
+
+    <div class="job-form-grid">
+        <div><label for="jobEmployerName">雇主 / 家庭称呼</label><input id="jobEmployerName" maxlength="100" placeholder="例如：王女士家庭（可选）"></div>
+        <div><label for="jobPositionName">职位名称</label><input id="jobPositionName" maxlength="100" placeholder="默认使用岗位类型名称"></div>
+        <div><label for="jobWorkLocation">工作地点</label><input id="jobWorkLocation" placeholder="城市 / 区域"></div>
+        <div><label for="jobRecipientAge">服务对象年龄 / 情况</label><input id="jobRecipientAge" placeholder="例如：2岁幼儿；老人可自理"></div>
+        <div><label for="jobLiveIn">住家要求</label><select id="jobLiveIn"><option value="">未指定</option><option>住家</option><option>白班</option><option>可协商</option></select></div>
+        <div><label for="jobSalaryRange">薪资范围</label><input id="jobSalaryRange" placeholder="例如：8000-10000元/月"></div>
+        <div><label for="jobCertificates">必须 / 优先证书（每行一项）</label><textarea id="jobCertificates" rows="3"></textarea></div>
+        <div><label for="jobResponsibilities">核心工作职责（可补充）</label><textarea id="jobResponsibilities" rows="3"></textarea></div>
+        <div><label for="jobAbilities">能力要求（可补充）</label><textarea id="jobAbilities" rows="3"></textarea></div>
+        <div><label for="jobEligibility">任职要求（可补充）</label><textarea id="jobEligibility" rows="3"></textarea></div>
+        <div style="grid-column:1/-1;">
+            <label for="jobAdditionalRequirements">雇主补充要求</label>
+            <textarea id="jobAdditionalRequirements" rows="3" placeholder="例如：接受周末轮休、会制作低糖餐"></textarea>
+        </div>
+        <div style="grid-column:1/-1;">
+            <span class="job-file-label">从岗位需求文件补充</span>
+            <div class="job-upload-row">
+                <input id="jobRequirementFile" type="file" accept=".pdf,.docx,.pptx" aria-label="上传岗位需求文件">
+                <button id="parseJobRequirementFileButton" type="button" class="primary-button">提取文件文字</button>
+                <span id="jobRequirementFileStatus" class="job-upload-hint">支持 PDF、DOCX、PPTX；提取内容会放入补充要求，保存前可编辑。</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="job-actions">
+        <button id="saveJobRequirementButton" type="button" class="primary-button">保存招聘需求</button>
+        <button id="newJobRequirementButton" type="button" class="secondary-button">新建职位</button>
+        <span id="jobRequirementStatus" class="job-inline-status"></span>
+    </div>
+</section>
+
+<select id="roleTemplateSelect" hidden aria-hidden="true"></select>
+</div>
+
+<div class="card setup-card resume-setup-card">
+
+<div class="section-heading">
+    <div class="section-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M14 3v6h5M9 13h6M9 17h6"/></svg></div>
+    <div><div class="card-title">候选人简历</div><p>上传文件、填写简历信息，或导入公开简历链接。</p></div>
+</div>
+
+<div class="resume-mode-tabs" role="tablist" aria-label="简历录入方式">
+    <button type="button" class="resume-mode-button active" data-mode="file">上传文件</button>
+    <button type="button" class="resume-mode-button" data-mode="url">简历网址</button>
+    <button type="button" class="resume-mode-button" data-mode="manual">手动填写</button>
+</div>
+
+<div id="resumeFileMode">
+    <label class="upload-area" for="resumeFile">
+        <div class="upload-icon">📄</div>
+        <div class="upload-text">点击选择简历文件</div>
+        <div class="upload-tip">支持 PDF、DOCX、PPTX、JPG、PNG、WEBP 等格式；图片中的二维码会尝试读取网页简历</div>
+    </label>
+    <input type="file" id="resumeFile" accept=".pdf,.docx,.pptx,.jpg,.jpeg,.png,.webp,.bmp,.tif,.tiff">
+    <div id="fileInfo" class="file-info"></div>
+    <label class="consent-row">
+        <input id="archiveEmbeddedImages" type="checkbox">
+        <span>我已确认有权提交简历中的图片，并同意系统提取、保存这些图片用于候选人资料归档和图片分类（图片可能包含婴幼儿或其他人员）。不勾选时仍会解析简历文字，但不自动归档内嵌图片。</span>
+    </label>
+    <div class="upload-actions">
+        <button id="uploadButton" class="primary-button" type="button">上传并解析简历</button>
+    </div>
+</div>
+
+<div id="resumeUrlMode" class="resume-input-mode" style="display:none;">
+    <label for="resumeUrlInput">候选人简历网址</label>
+    <input id="resumeUrlInput" type="url" placeholder="https://example.com/resume/123">
+    <p>仅支持可公开访问的 HTTP/HTTPS 网页。需要登录、验证码或受权限限制的页面可能无法读取。</p>
+    <button id="parseUrlButton" class="primary-button" type="button">解析网址并保存简历</button>
+</div>
+
+<div id="resumeManualMode" class="resume-input-mode" style="display:none;">
+    <div class="manual-resume-grid">
+        <div><label for="manualName">姓名（必填）</label><input id="manualName" type="text" maxlength="100" placeholder="候选人姓名" style="width:100%;padding:11px;border:1px solid #d1d5db;border-radius:9px;"></div>
+        <div><label for="manualAge">年龄</label><input id="manualAge" type="number" min="16" max="100" placeholder="例如 35" style="width:100%;padding:11px;border:1px solid #d1d5db;border-radius:9px;"></div>
+        <div><label for="manualGender">性别</label><select id="manualGender" style="width:100%;padding:11px;border:1px solid #d1d5db;border-radius:9px;"><option value="">请选择</option><option value="女">女</option><option value="男">男</option><option value="其他/不便透露">其他/不便透露</option></select></div>
+        <div><label for="manualPhone">联系电话</label><input id="manualPhone" type="tel" placeholder="手机号" style="width:100%;padding:11px;border:1px solid #d1d5db;border-radius:9px;"></div>
+        <div><label for="manualEmail">邮箱</label><input id="manualEmail" type="email" placeholder="邮箱地址" style="width:100%;padding:11px;border:1px solid #d1d5db;border-radius:9px;"></div>
+        <div><label for="manualEducation">学历</label><input id="manualEducation" type="text" placeholder="例如：高中、大专" style="width:100%;padding:11px;border:1px solid #d1d5db;border-radius:9px;"></div>
+        <div><label for="manualExperience">工作年限</label><input id="manualExperience" type="number" min="0" max="80" step="0.5" placeholder="例如 3" style="width:100%;padding:11px;border:1px solid #d1d5db;border-radius:9px;"></div>
+        <div><label for="manualRoles">应聘岗位</label><input id="manualRoles" type="text" placeholder="育婴师、月嫂、保姆（逗号分隔）" style="width:100%;padding:11px;border:1px solid #d1d5db;border-radius:9px;"></div>
+        <div><label for="manualSkills">专业技能</label><input id="manualSkills" type="text" placeholder="辅食、做饭、老人护理（逗号分隔）" style="width:100%;padding:11px;border:1px solid #d1d5db;border-radius:9px;"></div>
+        <div><label for="manualCertificates">资格证书</label><input id="manualCertificates" type="text" placeholder="育婴师证、护理证（逗号分隔）" style="width:100%;padding:11px;border:1px solid #d1d5db;border-radius:9px;"></div>
+    </div>
+    <div style="margin-top:12px;"><label for="manualWorkExperience">工作经历</label><textarea id="manualWorkExperience" rows="4" placeholder="填写服务经历、服务对象、工作内容及年限" style="width:100%;"></textarea></div>
+    <div style="margin-top:12px;"><label for="manualIntroduction">自我介绍 / 其他信息</label><textarea id="manualIntroduction" rows="3" placeholder="填写个人介绍、期望薪资、可上户时间等" style="width:100%;"></textarea></div>
+    <button id="submitManualResumeButton" class="primary-button" type="button" style="margin-top:14px;">提交并保存简历</button>
+</div>
+
+<div id="status" class="status"></div>
+
+</div>
+
+<div
+    id="resumeResult"
+    class="card resume-result">
+
+<div class="section-heading compact-heading">
+    <div class="section-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3h14v18H5zM8 8h8M8 12h8M8 16l2 2 5-5"/></svg></div>
+    <div><div class="card-title">简历已读取</div><p>已保存的候选人资料将用于本次岗位匹配和面试。</p></div>
+</div>
+
+<div
+    id="resumeText"
+    class="resume-text">
+</div>
+
+</div>
+
+<div class="card setup-card media-setup-card" id="candidateMediaCard">
+    <div class="section-heading">
+        <div class="section-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="m21 15-5-5L5 20"/></svg></div>
+        <div><div class="card-title">候选人作品与证书图片 <span class="optional-tag">可选</span></div><p>图片会关联当前候选人和简历，可作为证书或工作经历的辅助材料。</p></div>
+    </div>
+    <div class="media-upload-grid">
+    <input type="file" id="candidateMediaFile" accept="image/jpeg,image/png,image/webp,image/bmp,image/tiff,.jpg,.jpeg,.png,.webp,.bmp,.tif,.tiff">
+    <select id="candidateMediaType">
+        <option value="meal_photo">月子餐 / 菜品作品</option>
+        <option value="infant_care">婴儿护理场景</option>
+        <option value="certificate">证书照片</option>
+        <option value="work_sample">其他工作作品</option>
+        <option value="other">其他</option>
+    </select>
+    </div>
+    <label class="consent-row media-consent-row">
+        <input id="candidateMediaConsent" type="checkbox">
+        <span>我已确认有权提交此图片，并同意系统保存及进行图片分类；如图片包含婴幼儿或其他人员，我已取得必要授权。</span>
+    </label>
+    <div class="media-action-row">
+        <button id="uploadCandidateMediaButton" class="primary-button" type="button">上传图片</button>
+        <div id="candidateMediaStatus" class="inline-feedback"></div>
+    </div>
+</div>
+
+<div class="card setup-card interview-launch-card">
+    <div class="launch-copy">
+        <div class="section-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m8 5 11 7-11 7z"/></svg></div>
+        <div>
+            <div class="card-title">准备就绪后开始面试</div>
+            <p>AI 将自动语音提问，候选人直接回答即可，无需手动开始录音。</p>
+        </div>
+    </div>
+
+
+<button
+    id="startInterviewButton"
+    class="primary-button"
+    disabled>
+
+    开始 AI 面试&nbsp; <span aria-hidden="true">→</span>
+
+</button>
+
+
+</div>
+
+</div>
+
+<!-- =====================================================
+     面试房间
+===================================================== -->
+
+<div
+    id="interviewRoom"
+    class="card interview-room">
+
+<div class="interview-header">
+
+
+<div class="interview-header-left">
+
+    <div class="interview-heading-line">
+        <span class="live-indicator" aria-hidden="true"></span>
+        <div class="interview-header-title">AI 面试进行中</div>
+    </div>
+
+    <div
+        id="interviewJob"
+        class="interview-status">
+    </div>
+
+</div>
+
+
+<div class="interview-header-right">
+
+    <div
+        id="roundNumber"
+        class="interview-round">
+
+        第 1 / 10 轮
+
+    </div>
+
+    <div
+        class="interview-status"
+        style="margin-top:6px;">
+
+        实时语音 + 视觉分析
+
+    </div>
+
+</div>
+
+
+</div>
+
+<!-- =====================================================
+     三栏主体
+===================================================== -->
+
+<div class="interview-main">
+
+<!-- =====================================================
+     第一栏：视频
+===================================================== -->
+
+<div class="video-panel">
+
+
+<div class="video-header">
+
+    <div class="video-title">
+        📷 面试者视频
+    </div>
+
+    <div
+        id="visionStatus"
+        class="video-status">
+
+        正在准备摄像头……
+
+    </div>
+
+</div>
+
+
+<div class="camera-container">
+
+
+    <video
+        id="cameraVideo"
+        autoplay
+        playsinline
+        muted>
+    </video>
+
+
+    <div
+        id="cameraOff"
+        class="camera-off">
+
+        正在启动摄像头……
+
+    </div>
+
+
+    <!-- 视频上的基础状态 -->
+
+    <div class="vision-badges">
+
+        <div
+            id="personCountBadge"
+            class="vision-badge person">
+
+            👤 人数：--
+
+        </div>
+
+
+        <div
+            id="personDetectBadge"
+            class="vision-badge detected">
+
+            ● 人员：--
+
+        </div>
+
+
+        <div
+            id="faceDetectBadge"
+            class="vision-badge detected">
+
+            🙂 面部：--
+
+        </div>
+
+    </div>
+
+
+    <div
+        id="visionResult"
+        class="camera-result">
+
+        视觉检测等待中……
+
+    </div>
+
+
+</div>
+
+
+</div>
+
+<!-- =====================================================
+     第二栏：视觉状态
+===================================================== -->
+
+<div class="vision-panel">
+
+<div class="panel-heading">
+
+    <div class="panel-heading-left">
+
+        <div class="panel-heading-icon">
+            👁
+        </div>
+
+        <div class="panel-heading-title">
+            人脸状态识别
+        </div>
+
+    </div>
+
+
+    <div
+        id="visionMonitorState"
+        class="panel-heading-state">
+
+        等待检测
+
+    </div>
+
+</div>
+
+
+<!-- 当前视觉总体状态 -->
+
+<div class="vision-main-state">
+
+    <div class="vision-main-label">
+        当前视觉状态
+    </div>
+
+    <div
+        id="visionMainState"
+        class="vision-main-value">
+
+        等待检测
+
+    </div>
+
+</div>
+
+
+<!-- =================================================
+     新增：职业着装识别
+================================================= -->
+
+<div class="vision-main-state clothing-state-card">
+
+    <div class="vision-main-label">
+        职业着装识别
+    </div>
+
+    <div
+        id="visionClothing"
+        class="clothing-main-value unknown">
+
+        等待检测
+
+    </div>
+
+</div>
+
+
+<!-- 视觉详细数据 -->
+
+<div class="vision-monitor-grid">
+
+
+    <div class="vision-info-item">
+
+        <div class="vision-info-label">
+            人员数量
+        </div>
+
+        <div
+            id="visionPersonCount"
+            class="vision-info-value neutral">
+
+            --
+
+        </div>
+
+    </div>
+
+
+    <div class="vision-info-item">
+
+        <div class="vision-info-label">
+            人员检测
+        </div>
+
+        <div
+            id="visionPersonDetected"
+            class="vision-info-value neutral">
+
+            --
+
+        </div>
+
+    </div>
+
+
+    <div class="vision-info-item">
+
+        <div class="vision-info-label">
+            面部检测
+        </div>
+
+        <div
+            id="visionFaceDetected"
+            class="vision-info-value neutral">
+
+            --
+
+        </div>
+
+    </div>
+
+
+    <div class="vision-info-item">
+
+        <div class="vision-info-label">
+            面部方向
+        </div>
+
+        <div
+            id="visionHeadDirection"
+            class="vision-info-value neutral">
+
+            --
+
+        </div>
+
+    </div>
+
+
+    <div class="vision-info-item">
+
+        <div class="vision-info-label">
+            当前行为
+        </div>
+
+        <div
+            id="visionBehavior"
+            class="vision-info-value normal">
+
+            --
+
+        </div>
+
+    </div>
+
+
+    <div class="vision-info-item">
+
+        <div class="vision-info-label">
+            状态持续
+        </div>
+
+        <div
+            id="visionBehaviorDuration"
+            class="vision-info-value neutral">
+
+            --
+
+        </div>
+
+    </div>
+
+
+</div>
+
+
+<div class="vision-description">
+
+    系统通过摄像头周期性采集视频帧，
+    对人员数量、面部状态、面部方向、当前行为以及服装类型进行实时分析。
+
+</div>
+
+</div>
+
+<!-- =====================================================
+     第三栏：AI状态
+===================================================== -->
+
+<div class="ai-panel">
+
+<div class="ai-panel-top">
+    <div class="ai-panel-title-row">
+        <div class="ai-panel-title-icon" aria-hidden="true">AI</div>
+        <div class="ai-panel-title">AI 面试状态</div>
+    </div>
+
+    <div
+        id="aiState"
+        class="ai-state active">
+
+        准备中
+
+    </div>
+
+
+</div>
+
+
+<!-- 当前问题 -->
+
+<div class="ai-question-container">
+
+
+    <div class="ai-question-label">
+        当前面试问题
+    </div>
+
+
+    <div
+        id="aiQuestion"
+        class="ai-question">
+
+        正在准备第一道问题……
+
+    </div>
+
+
+    <div
+        id="phaseLabel"
+        class="phase-label">
+
+        招聘要求验证
+
+    </div>
+
+
+</div>
+
+
+<!-- AI流程 -->
+
+<div class="ai-process">
+
+
+    <div class="process-title">
+        面试状态
+    </div>
+
+
+    <div class="process-row">
+
+
+        <div
+            id="processQuestion"
+            class="process-item active">
+
+            AI提问
+
+        </div>
+
+
+        <div
+            id="processListen"
+            class="process-item">
+
+            等待回复
+
+        </div>
+
+
+        <div
+            id="processThink"
+            class="process-item">
+
+            分析
+
+        </div>
+
+
+        <div
+            id="processNext"
+            class="process-item">
+
+            下一题
+
+        </div>
+
+
+    </div>
+
+
+</div>
+
+
+<!-- AI当前提示 -->
+
+<div class="ai-current-tip">
+
+    当前系统状态：
+
+    <span id="aiCurrentTip">
+        AI正在准备问题，请稍候……
+
+    </span>
+
+</div>
+
+<!-- 思考倒计时 / 回答计时 / 手动结束回答 -->
+<div id="answerTimerPanel" style="
+    width:100%;
+    max-width:520px;
+    margin:14px auto;
+    padding:14px 16px;
+    border:1px solid #dbeafe;
+    border-radius:14px;
+    background:#f8fafc;
+    text-align:center;
+">
+    <div id="answerTimerLabel" style="
+        color:#475569;
+        font-size:14px;
+        margin-bottom:6px;
+    ">等待AI提问</div>
+    <div id="answerTimerValue" style="
+        color:#1d4ed8;
+        font-size:30px;
+        font-weight:700;
+        line-height:1.25;
+        font-variant-numeric:tabular-nums;
+    ">00:20</div>
+    <div id="answerTimerHint" style="
+        color:#64748b;
+        font-size:12px;
+        margin-top:6px;
+    ">AI念完问题后，将有20秒思考时间</div>
+</div>
+
+<div id="answerActionDock" class="answer-action-dock">
+    <button
+        id="endAnswerButton"
+        type="button"
+        disabled
+        style="
+            display:none;
+            width:100%;
+            margin-top:0;
+            padding:11px 16px;
+            border:0;
+            border-radius:10px;
+            background:#dc2626;
+            color:#fff;
+            font-size:15px;
+            font-weight:600;
+            cursor:pointer;
+            opacity:.55;
+        ">
+        结束回答并提交
+    </button>
+</div>
+
+<!-- 保留原thinking元素 -->
+
+<div
+    id="thinking"
+    class="thinking">
+
+    AI正在分析您的回答，请稍候……
+
+</div>
+
+
+</div>
+
+</div>
+
+<!-- =====================================================
+     最底部：实时识别文字
+===================================================== -->
+
+<div class="transcript-panel">
+
+
+<div class="transcript-header">
+
+
+    <div class="transcript-title">
+        🎙 实时识别文字
+    </div>
+
+
+    <div
+        id="transcriptState"
+        class="transcript-state">
+
+        等待AI提问
+
+    </div>
+
+
+</div>
+
+
+<div
+    id="transcriptBox"
+    class="transcript-box">
+
+    AI正在准备问题……
+
+</div>
+
+
+</div>
+
+<!-- =====================================================
+     原语音元素
+     JS仍然使用，视觉隐藏
+===================================================== -->
+
+<div class="voice-panel">
+
+
+<div
+    id="voiceStatus"
+    class="voice-status">
+
+    正在连接语音系统……
+
+</div>
+
+
+<div
+    id="voiceTip"
+    class="voice-tip">
+
+    请稍候，AI正在准备第一道问题
+
+</div>
+
+
+<div
+    id="micCircle"
+    class="mic-circle">
+
+    🎤
+
+</div>
+
+<div
+    id="liveAnswer"
+    class="live-answer">
+
+    AI正在准备问题……
+
+</div>
+
+
+<div
+    id="asrHint"
+    class="asr-interim">
+</div>
+
+
+</div>
+
+<canvas
+ id="cameraCanvas"
+ style="display:none;"> </canvas>
+
+</div>
+
+<!-- =====================================================
+     最终结果
+===================================================== -->
+
+<div
+    id="finalResult"
+    class="card final-result">
+
+<div class="section-heading">
+    <div class="section-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg></div>
+    <div><div class="card-title">面试完成</div><p>以下匹配指标依据岗位要求、简历材料和面试回答生成。</p></div>
+</div>
+
+<div
+    id="recommendation"
+    class="recommendation">
+</div>
+
+<div class="score-row">
+    <div class="score-box">
+        <div>综合岗位匹配度</div>
+        <div id="overallMatchPercent" class="score-number">--</div>
+        <div id="overallFormula" class="score-caption">按评估权重汇总</div>
+    </div>
+    <div class="score-box">
+        <div>招聘要求匹配度</div>
+        <div id="recruitmentScore" class="score-number">--</div>
+        <div class="score-caption">满足项数 ÷ 已列明招聘要求总数</div>
+    </div>
+    <div class="score-box">
+        <div>硬性条件匹配度</div>
+        <div id="hardRequirementPercent" class="score-number">--</div>
+        <div class="score-caption">单独检查硬性要求；未满足项会影响推荐</div>
+    </div>
+    <div class="score-box">
+        <div>专业能力匹配度</div>
+        <div id="professionalScore" class="score-number">--</div>
+        <div class="score-caption">依据面试回答和能力维度汇总</div>
+    </div>
+</div>
+
+<div class="result-section">
+    <div class="result-section-title">综合评价</div>
+    <div id="summary" class="result-text"></div>
+</div>
+
+<div class="result-section" id="visualAlertSection">
+    <div class="result-section-title">面试行为提醒</div>
+    <div id="visualAlertSummary" class="warning-summary"></div>
+    <div id="visualAlertList" class="evaluation-grid"></div>
+    <details id="visualAlertMore" class="result-subdisclosure" style="display:none">
+        <summary>查看全部行为事件</summary>
+        <div id="visualAlertAll" class="evaluation-grid"></div>
+    </details>
+    <div class="evaluation-note">视觉提醒只记录持续检测到的行为，不计入匹配度或推荐结论；请人工结合现场情况判断。</div>
+</div>
+
+<details id="resumeEvidenceSection" class="result-disclosure">
+    <summary>简历证书与图片线索 <span id="resumeEvidenceCount"></span></summary>
+    <div class="disclosure-content">
+        <div id="resumeEvidence" class="evaluation-grid"></div>
+        <div class="evaluation-note">简历文字和图片识别结果仅作为佐证线索，不代表证书真伪或能力已核验；录用前应查看原件并确认有效性。</div>
+    </div>
+</details>
+
+<details id="requirementsSection" class="result-disclosure">
+    <summary>招聘要求核验 <span id="requirementCount"></span></summary>
+    <div class="disclosure-content">
+        <div id="requirementStats" class="evaluation-note"></div>
+        <div id="requirementDetails" class="evaluation-grid"></div>
+    </div>
+</details>
+
+<details id="dimensionsSection" class="result-disclosure">
+    <summary>专业能力维度 <span id="dimensionCount"></span></summary>
+    <div class="disclosure-content">
+        <div id="dimensionDetails" class="evaluation-grid"></div>
+        <div id="dimensionWeightNote" class="evaluation-note"></div>
+    </div>
+</details>
+
+<details id="competenciesSection" class="result-disclosure">
+    <summary>逐题评价 <span id="competencyCount"></span></summary>
+    <div class="disclosure-content">
+        <div id="competencyDetails" class="evaluation-grid"></div>
+    </div>
+</details>
+
+<details id="strengthsRisksSection" class="result-disclosure">
+    <summary>优势与需要关注 <span id="riskCount"></span></summary>
+    <div class="disclosure-content">
+        <div class="result-section-title">候选人优势</div>
+        <div id="strengths" class="result-text"></div>
+        <div class="result-section-title" style="margin-top:14px">需要关注</div>
+        <div id="risks" class="result-text"></div>
+    </div>
+</details>
+
+</div>
+
+</div>
+
+<script>
+
+
+// =====================================================
+// 全局
+// =====================================================
+
+let currentResumeText = "";
+
+// 与后端 MySQL 中的候选人、简历记录关联，上传成功后由接口赋值
+let currentCandidateId = null;
+let currentResumeId = null;
+
+let currentSessionId = "";
+
+let currentRound = 1;
+
+let socket = null;
+
+let visionSocket = null;
+
+let audioContext = null;
+
+let mediaStream = null;
+
+let sourceNode = null;
+
+let processorNode = null;
+
+let microphoneRunning = false;
+
+let videoMediaStream = null;
+
+let cameraVideo = null;
+
+let cameraCanvas = null;
+
+let cameraContext = null;
+
+let cameraRunning = false;
+
+let cameraCaptureTimer = null;
+
+let cameraFrameCount = 0;
+
+let cameraProcessedCount = 0;
+
+let aiAudioPlaying = false;
+
+let waitingForAIAudio = false;
+
+let microphoneStarting = false;
+
+let cameraStarting = false;
+
+// 面试答题计时：AI播报结束后思考20秒，回答最长180秒
+const THINKING_SECONDS = 20;
+const MAX_ANSWER_SECONDS = 180;
+let interviewTimerInterval = null;
+let interviewTimerDeadline = 0;
+let answerPhase = "idle"; // idle | thinking | starting | answering | submitting
+let answerEnding = false;
+let answerStartedAt = 0;
+
+
+// =====================================================
+// 页面元素
+// =====================================================
+
+const resumeFile =
+    document.getElementById("resumeFile");
+
+const fileInfo =
+    document.getElementById("fileInfo");
+
+const uploadButton =
+    document.getElementById("uploadButton");
+
+const startInterviewButton =
+    document.getElementById("startInterviewButton");
+
+let roleRequirementTemplates = [];
+let savedJobRequirementId = null;
+let savedJobRequirementRecords = [];
+let jobRequirementFormDirty = false;
+
+const roleTemplateSelect = document.getElementById("roleTemplateSelect");
+const savedJobRequirementSelect = document.getElementById("savedJobRequirementSelect");
+const jobRequirementStatus = document.getElementById("jobRequirementStatus");
+
+function setJobRequirementForm(data = {}) {
+    const fields = {
+        jobEmployerName: data.employer_name || "",
+        jobPositionName: data.job_name || "",
+        jobWorkLocation: data.work_location || "",
+        jobRecipientAge: data.recipient_age || "",
+        jobLiveIn: data.live_in || "",
+        jobSalaryRange: data.salary_range || "",
+        jobCertificates: data.required_certificates || "",
+        jobResponsibilities: data.core_responsibilities || "",
+        jobAbilities: data.ability_requirements || "",
+        jobEligibility: data.eligibility_requirements || "",
+        jobAdditionalRequirements: data.additional_requirements || "",
+    };
+    for (const [id, value] of Object.entries(fields)) {
+        const element = document.getElementById(id);
+        if (element) element.value = Array.isArray(value) ? value.join("\n") : value;
+    }
+    jobRequirementFormDirty = false;
+}
+
+function currentJobRequirementPayload() {
+    const value = id => document.getElementById(id).value.trim();
+    return {
+        role_code: roleTemplateSelect.value,
+        employer_name: value("jobEmployerName") || null,
+        job_name: value("jobPositionName") || null,
+        work_location: value("jobWorkLocation") || null,
+        recipient_age: value("jobRecipientAge") || null,
+        live_in: value("jobLiveIn") || null,
+        salary_range: value("jobSalaryRange") || null,
+        required_certificates: value("jobCertificates"),
+        core_responsibilities: value("jobResponsibilities"),
+        ability_requirements: value("jobAbilities"),
+        eligibility_requirements: value("jobEligibility"),
+        additional_requirements: value("jobAdditionalRequirements"),
+    };
+}
+
+function updateJobRequirementText(text) {
+    document.getElementById("jobRequirement").value = text || "";
+}
+
+function renderRoleTemplateChoices() {
+    const container = document.getElementById("roleTemplateChoices");
+    container.replaceChildren();
+    roleRequirementTemplates.forEach(template => {
+        const data = template.requirement_data || {};
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "role-template-card";
+        button.dataset.roleCode = data.role_code || "";
+        const title = document.createElement("strong");
+        title.textContent = template.job_name;
+        const subtitle = document.createElement("span");
+        subtitle.textContent = (data.core_responsibilities || []).slice(0, 2).join("；");
+        button.append(title, subtitle);
+        button.addEventListener("click", () => {
+            roleTemplateSelect.value = button.dataset.roleCode;
+            fillFromSelectedRole();
+        });
+        container.appendChild(button);
+    });
+    updateActiveRoleCard();
+}
+
+function updateActiveRoleCard() {
+    document.querySelectorAll(".role-template-card").forEach(button => {
+        const selected = button.dataset.roleCode === roleTemplateSelect.value;
+        button.classList.toggle("active", selected);
+        button.setAttribute("aria-pressed", selected ? "true" : "false");
+    });
+}
+
+function renderRoleTemplateDetails(roleCode) {
+    const container = document.getElementById("roleTemplateDetails");
+    container.style.animation = "none";
+    container.offsetHeight;
+    container.style.animation = "";
+    container.replaceChildren();
+    const template = roleRequirementTemplates.find(item => item.requirement_data?.role_code === roleCode);
+    if (!template) return;
+    const data = template.requirement_data || {};
+    const heading = document.createElement("h3");
+    heading.textContent = `${template.job_name}岗位模板`;
+    const columns = document.createElement("div");
+    columns.className = "job-template-columns";
+    const sections = [
+        ["核心工作职责", data.core_responsibilities],
+        ["能力要求", data.ability_requirements],
+        ["任职要求", data.eligibility_requirements],
+        ["常见证书要求", data.required_certificates],
+    ];
+    for (const [label, items] of sections) {
+        const section = document.createElement("div");
+        const title = document.createElement("h4");
+        title.textContent = label;
+        const list = document.createElement("ul");
+        for (const item of (Array.isArray(items) ? items : [])) {
+            const li = document.createElement("li");
+            li.textContent = item;
+            list.appendChild(li);
+        }
+        section.append(title, list);
+        columns.appendChild(section);
+    }
+    container.append(heading, columns);
+}
+
+function fillFromSelectedRole() {
+    const template = roleRequirementTemplates.find(item => item.requirement_data?.role_code === roleTemplateSelect.value);
+    if (template) setJobRequirementForm(template.requirement_data || {});
+    updateJobRequirementText(template?.requirement_text || "");
+    renderRoleTemplateDetails(roleTemplateSelect.value);
+    updateActiveRoleCard();
+    savedJobRequirementId = null;
+    savedJobRequirementSelect.value = "";
+}
+
+async function loadJobRequirementCatalog(preferredId = null) {
+    try {
+        const response = await fetch("/api/job-requirements");
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.detail || "读取岗位需求失败");
+        roleRequirementTemplates = data.templates || [];
+        savedJobRequirementRecords = data.job_postings || [];
+
+        roleTemplateSelect.replaceChildren();
+        for (const item of roleRequirementTemplates) {
+            const option = document.createElement("option");
+            option.value = item.requirement_data?.role_code || "";
+            option.textContent = item.job_name;
+            roleTemplateSelect.appendChild(option);
+        }
+        renderRoleTemplateChoices();
+        savedJobRequirementSelect.replaceChildren();
+        const newOption = document.createElement("option");
+        newOption.value = "";
+        newOption.textContent = "新建职位需求";
+        savedJobRequirementSelect.appendChild(newOption);
+        for (const item of savedJobRequirementRecords) {
+            const option = document.createElement("option");
+            option.value = String(item.id);
+            option.textContent = `${item.job_name} · ${item.employer_name || "未填写雇主"} · v${item.version}`;
+            savedJobRequirementSelect.appendChild(option);
+        }
+
+        if (preferredId) {
+            const selected = savedJobRequirementRecords.find(item => Number(item.id) === Number(preferredId));
+            if (selected) {
+                savedJobRequirementSelect.value = String(selected.id);
+                roleTemplateSelect.value = selected.role_code;
+                savedJobRequirementId = Number(selected.id);
+                setJobRequirementForm({...selected.requirement_data, employer_name: selected.employer_name});
+                updateJobRequirementText(selected.requirement_text);
+                renderRoleTemplateDetails(selected.role_code);
+                updateActiveRoleCard();
+                return;
+            }
+        }
+        fillFromSelectedRole();
+        jobRequirementStatus.textContent = "岗位模板已加载；填写条件后保存招聘需求。";
+    } catch (error) {
+        jobRequirementStatus.textContent = `岗位需求加载失败：${error.message}`;
+    }
+}
+
+roleTemplateSelect.addEventListener("change", fillFromSelectedRole);
+
+savedJobRequirementSelect.addEventListener("change", () => {
+    const record = savedJobRequirementRecords.find(item => String(item.id) === savedJobRequirementSelect.value);
+    if (!record) {
+        fillFromSelectedRole();
+        return;
+    }
+    savedJobRequirementId = Number(record.id);
+    roleTemplateSelect.value = record.role_code;
+    renderRoleTemplateDetails(record.role_code);
+    updateActiveRoleCard();
+    setJobRequirementForm({...record.requirement_data, employer_name: record.employer_name});
+    updateJobRequirementText(record.requirement_text);
+    jobRequirementStatus.textContent = `已载入 ${record.job_name} v${record.version}。`;
+});
+
+document.querySelectorAll("#jobEmployerName,#jobPositionName,#jobWorkLocation,#jobRecipientAge,#jobLiveIn,#jobSalaryRange,#jobCertificates,#jobResponsibilities,#jobAbilities,#jobEligibility,#jobAdditionalRequirements").forEach(element => {
+    element.addEventListener("input", () => {
+        jobRequirementFormDirty = true;
+        jobRequirementStatus.textContent = "需求有未保存的修改；保存后才能开始面试。";
+    });
+    element.addEventListener("change", () => {
+        jobRequirementFormDirty = true;
+        jobRequirementStatus.textContent = "需求有未保存的修改；保存后才能开始面试。";
+    });
+});
+
+document.getElementById("newJobRequirementButton").addEventListener("click", () => {
+    fillFromSelectedRole();
+    document.getElementById("jobEmployerName").value = "";
+    document.getElementById("jobPositionName").value = "";
+    savedJobRequirementId = null;
+    jobRequirementStatus.textContent = "已载入岗位初始模板，请填写职位条件并保存。";
+});
+
+document.getElementById("saveJobRequirementButton").addEventListener("click", async () => {
+    const button = document.getElementById("saveJobRequirementButton");
+    button.disabled = true;
+    try {
+        const url = savedJobRequirementId ? `/api/job-requirements/${savedJobRequirementId}` : "/api/job-requirements";
+        const response = await fetch(url, {
+            method: savedJobRequirementId ? "PUT" : "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify(currentJobRequirementPayload()),
+        });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.detail || "保存岗位需求失败");
+        const record = data.job_requirement;
+        savedJobRequirementId = Number(record.id);
+        updateJobRequirementText(record.requirement_text);
+        jobRequirementFormDirty = false;
+        await loadJobRequirementCatalog(record.id);
+        jobRequirementStatus.textContent = `已保存到 MySQL：${record.job_name} v${record.version}。`;
+    } catch (error) {
+        jobRequirementStatus.textContent = `保存失败：${error.message}`;
+    } finally {
+        button.disabled = false;
+    }
+});
+
+document.getElementById("parseJobRequirementFileButton").addEventListener("click", async () => {
+    const input = document.getElementById("jobRequirementFile");
+    const status = document.getElementById("jobRequirementFileStatus");
+    const button = document.getElementById("parseJobRequirementFileButton");
+    if (!input.files?.[0]) {
+        status.textContent = "请先选择 PDF、DOCX 或 PPTX 文件。";
+        return;
+    }
+    button.disabled = true;
+    status.textContent = "正在提取文件文字……";
+    try {
+        const body = new FormData();
+        body.append("file", input.files[0]);
+        const response = await fetch("/api/job-requirements/parse-file", {method: "POST", body});
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.detail || "文件解析失败");
+        const field = document.getElementById("jobAdditionalRequirements");
+        const importedText = `【从文件 ${data.filename} 提取，请核对】\n${data.text}`;
+        field.value = field.value.trim() ? `${field.value.trim()}\n\n${importedText}` : importedText;
+        field.dispatchEvent(new Event("input", {bubbles: true}));
+        status.textContent = "文字已加入雇主补充要求，请核对内容后保存。";
+    } catch (error) {
+        status.textContent = `文件解析失败：${error.message}`;
+    } finally {
+        button.disabled = false;
+    }
+});
+
+loadJobRequirementCatalog();
+
+const aiQuestion =
+    document.getElementById("aiQuestion");
+
+const phaseLabel =
+    document.getElementById("phaseLabel");
+
+const roundNumber =
+    document.getElementById("roundNumber");
+
+const thinking =
+    document.getElementById("thinking");
+
+const voiceStatus =
+    document.getElementById("voiceStatus");
+
+const voiceTip =
+    document.getElementById("voiceTip");
+
+const micCircle =
+    document.getElementById("micCircle");
+
+const liveAnswer =
+    document.getElementById("liveAnswer");
+
+const asrHint =
+    document.getElementById("asrHint");
+
+cameraVideo =
+    document.getElementById("cameraVideo");
+
+cameraCanvas =
+    document.getElementById("cameraCanvas");
+
+cameraContext =
+    cameraCanvas.getContext("2d");
+
+const cameraOff =
+    document.getElementById("cameraOff");
+
+const visionStatus =
+    document.getElementById("visionStatus");
+
+const visionResult =
+    document.getElementById("visionResult");
+
+const personCountBadge =
+    document.getElementById("personCountBadge");
+
+const personDetectBadge =
+    document.getElementById("personDetectBadge");
+
+const faceDetectBadge =
+    document.getElementById("faceDetectBadge");
+
+const visionMonitorState =
+    document.getElementById("visionMonitorState");
+
+const visionMainState =
+    document.getElementById("visionMainState");
+
+const visionPersonCount =
+    document.getElementById("visionPersonCount");
+
+const visionPersonDetected =
+    document.getElementById("visionPersonDetected");
+
+const visionFaceDetected =
+    document.getElementById("visionFaceDetected");
+
+const visionHeadDirection =
+    document.getElementById("visionHeadDirection");
+
+const visionBehavior =
+    document.getElementById("visionBehavior");
+
+const visionBehaviorDuration =
+    document.getElementById("visionBehaviorDuration");
+
+/* =====================================================
+   新增：服装检测页面元素
+===================================================== */
+
+const visionClothing =
+    document.getElementById("visionClothing");
+
+const transcriptBox =
+    document.getElementById("transcriptBox");
+
+const transcriptState =
+    document.getElementById("transcriptState");
+
+const answerTimerPanel =
+    document.getElementById("answerTimerPanel");
+
+const answerTimerLabel =
+    document.getElementById("answerTimerLabel");
+
+const answerTimerValue =
+    document.getElementById("answerTimerValue");
+
+const answerTimerHint =
+    document.getElementById("answerTimerHint");
+
+const endAnswerButton =
+    document.getElementById("endAnswerButton");
+
+const aiState =
+    document.getElementById("aiState");
+
+const aiCurrentTip =
+    document.getElementById("aiCurrentTip");
+
+const processQuestion =
+    document.getElementById("processQuestion");
+
+const processListen =
+    document.getElementById("processListen");
+
+const processThink =
+    document.getElementById("processThink");
+
+const processNext =
+    document.getElementById("processNext");
+
+
+// =====================================================
+// 三种简历录入方式：文件、网址、手动填写
+// =====================================================
+const resumeModeButtons = document.querySelectorAll(".resume-mode-button");
+const resumeFileMode = document.getElementById("resumeFileMode");
+const resumeUrlMode = document.getElementById("resumeUrlMode");
+const resumeManualMode = document.getElementById("resumeManualMode");
+const parseUrlButton = document.getElementById("parseUrlButton");
+const submitManualResumeButton = document.getElementById("submitManualResumeButton");
+
+function switchResumeMode(mode) {
+    resumeFileMode.style.display = mode === "file" ? "block" : "none";
+    resumeUrlMode.style.display = mode === "url" ? "block" : "none";
+    resumeManualMode.style.display = mode === "manual" ? "block" : "none";
+    resumeModeButtons.forEach(button => {
+        const active = button.dataset.mode === mode;
+        button.classList.toggle("active", active);
+        button.setAttribute("aria-selected", active ? "true" : "false");
+    });
+    // 切换录入方式后清除上一次简历关联，避免误将旧候选人用于面试。
+    currentResumeText = "";
+    currentCandidateId = null;
+    currentResumeId = null;
+    startInterviewButton.disabled = true;
+}
+
+resumeModeButtons.forEach(button => {
+    button.addEventListener("click", () => switchResumeMode(button.dataset.mode));
+});
+
+function applyResumeResult(data, sourceLabel) {
+    if (!data || !data.success) {
+        throw new Error((data && (data.detail || data.message)) || "简历解析失败");
+    }
+    currentResumeText = data.text || "";
+    currentCandidateId = data.candidate_id ?? null;
+    currentResumeId = data.resume_id ?? null;
+    if (!currentResumeText.trim()) {
+        throw new Error("解析结果没有简历文本，无法开始面试");
+    }
+    document.getElementById("resumeResult").style.display = "block";
+    document.getElementById("resumeText").textContent = currentResumeText;
+    startInterviewButton.disabled = false;
+    showStatus(`${sourceLabel}成功，候选人 ID：${currentCandidateId}，简历 ID：${currentResumeId}。可以开始面试。`, true);
+}
+
+const uploadCandidateMediaButton = document.getElementById("uploadCandidateMediaButton");
+if (uploadCandidateMediaButton) {
+    uploadCandidateMediaButton.addEventListener("click", async () => {
+        const mediaFile = document.getElementById("candidateMediaFile").files[0];
+        const consent = document.getElementById("candidateMediaConsent").checked;
+        const status = document.getElementById("candidateMediaStatus");
+        if (!currentCandidateId) { status.textContent = "请先上传、解析或手动提交一份简历，生成候选人记录。"; return; }
+        if (!mediaFile) { status.textContent = "请先选择一张图片。"; return; }
+        if (!consent) { status.textContent = "请先确认已取得图片上传和处理所需的授权。"; return; }
+        const form = new FormData();
+        form.append("candidate_id", String(currentCandidateId));
+        if (currentResumeId) form.append("resume_id", String(currentResumeId));
+        form.append("media_type", document.getElementById("candidateMediaType").value);
+        form.append("consent_confirmed", "true");
+        form.append("file", mediaFile);
+        uploadCandidateMediaButton.disabled = true;
+        status.textContent = "正在保存图片并进行分类……";
+        try {
+            const response = await fetch("/candidate-media/upload", {method: "POST", body: form});
+            const data = await response.json();
+            if (!response.ok) throw new Error(data.detail || "图片上传失败");
+            const media = data.media || {};
+            const analysis = media.analysis_result || {};
+            status.textContent = `已保存图片（ID ${media.id}），类别：${media.media_type}，分类状态：${media.classification_status}。${analysis.description || ""}`;
+        } catch (error) {
+            status.textContent = "图片上传失败：" + error.message;
+        } finally {
+            uploadCandidateMediaButton.disabled = false;
+        }
+    });
+}
+
+parseUrlButton.addEventListener("click", async () => {
+    const url = document.getElementById("resumeUrlInput").value.trim();
+    if (!url) {
+        showStatus("请先输入简历网址", false);
+        return;
+    }
+    parseUrlButton.disabled = true;
+    parseUrlButton.textContent = "正在读取网页……";
+    showStatus("正在访问网页并提取简历文字，请稍候……", true);
+    try {
+        const response = await fetch("/parse-resume-url", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ url })
+        });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.detail || "网址解析失败");
+        applyResumeResult(data, "网页简历解析");
+    } catch (error) {
+        showStatus("网址解析失败：" + error.message, false);
+    } finally {
+        parseUrlButton.disabled = false;
+        parseUrlButton.textContent = "解析网址并保存简历";
+    }
+});
+
+function splitManualList(value) {
+    return (value || "").split(/[，,、;；\n]+/).map(item => item.trim()).filter(Boolean);
+}
+
+submitManualResumeButton.addEventListener("click", async () => {
+    const name = document.getElementById("manualName").value.trim();
+    if (!name) {
+        showStatus("请填写候选人姓名", false);
+        return;
+    }
+    const ageValue = document.getElementById("manualAge").value;
+    const experienceValue = document.getElementById("manualExperience").value;
+    const payload = {
+        name,
+        age: ageValue ? Number(ageValue) : null,
+        gender: document.getElementById("manualGender").value || null,
+        phone: document.getElementById("manualPhone").value.trim() || null,
+        email: document.getElementById("manualEmail").value.trim() || null,
+        education: document.getElementById("manualEducation").value.trim() || null,
+        experience_years: experienceValue ? Number(experienceValue) : null,
+        service_roles: splitManualList(document.getElementById("manualRoles").value),
+        skills: splitManualList(document.getElementById("manualSkills").value),
+        certificates: splitManualList(document.getElementById("manualCertificates").value),
+        work_experience: document.getElementById("manualWorkExperience").value.trim() || null,
+        self_introduction: document.getElementById("manualIntroduction").value.trim() || null
+    };
+    submitManualResumeButton.disabled = true;
+    submitManualResumeButton.textContent = "正在保存简历……";
+    showStatus("正在处理手动填写的简历并保存到数据库……", true);
+    try {
+        const response = await fetch("/manual-resume", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+        });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.detail || "手动简历保存失败");
+        applyResumeResult(data, "手动简历录入");
+    } catch (error) {
+        showStatus("手动简历提交失败：" + error.message, false);
+    } finally {
+        submitManualResumeButton.disabled = false;
+        submitManualResumeButton.textContent = "提交并保存简历";
+    }
+});
+
+
+// =====================================================
+// 文件选择
+// =====================================================
+
+resumeFile.addEventListener(
+    "change",
+    function () {
+
+        if (!this.files.length) {
+
+            fileInfo.style.display =
+                "none";
+
+            return;
+        }
+
+        const file = this.files[0];
+
+        // 选择新文件后，旧简历文本和数据库 ID 不再有效，避免错关联
+        currentResumeText = "";
+        currentCandidateId = null;
+        currentResumeId = null;
+        startInterviewButton.disabled = true;
+
+        fileInfo.style.display =
+            "block";
+
+        fileInfo.textContent =
+            "已选择：" + file.name;
+
+    }
+);
+
+
+// =====================================================
+// 上传简历
+// =====================================================
+
+uploadButton.addEventListener(
+    "click",
+    uploadResume
+);
+
+
+async function uploadResume() {
+
+    const file =
+        resumeFile.files[0];
+
+    if (!file) {
+
+        showStatus(
+            "请先选择简历文件",
+            false
+        );
+
+        return;
+    }
+
+    const formData =
+        new FormData();
+
+    formData.append(
+        "file",
+        file
+    );
+    formData.append(
+        "archive_embedded_images",
+        document.getElementById("archiveEmbeddedImages").checked ? "true" : "false"
+    );
+
+    uploadButton.disabled = true;
+
+    uploadButton.textContent =
+        "正在解析简历……";
+
+    showStatus(
+        "正在上传并解析简历，请稍候……",
+        true
+    );
+
+    try {
+
+        const response =
+            await fetch(
+                "/upload-resume",
+                {
+                    method: "POST",
+                    body: formData
+                }
+            );
+
+        const data =
+            await response.json();
+
+        if (!response.ok) {
+
+            throw new Error(
+                data.detail ||
+                "上传失败"
+            );
+        }
+
+        if (!data.success) {
+
+            showStatus(
+                data.message ||
+                "简历解析失败",
+                false
+            );
+
+            return;
+        }
+
+        currentResumeText =
+            data.text;
+
+        // 保存上传接口返回的数据库主键，启动面试时直接传给后端
+        currentCandidateId = data.candidate_id ?? null;
+        currentResumeId = data.resume_id ?? null;
+
+        if (currentResumeId === null) {
+            console.warn(
+                "[RESUME] 上传接口未返回 resume_id，将由后端尝试根据简历文本匹配记录。"
+            );
+        }
+
+        document
+            .getElementById("resumeResult")
+            .style.display = "block";
+
+        document
+            .getElementById("resumeText")
+            .textContent = data.text;
+
+        startInterviewButton.disabled =
+            false;
+
+        showStatus(
+            "简历上传并解析成功，可以开始面试。",
+            true
+        );
+
+    }
+    catch (error) {
+
+        showStatus(
+            "上传失败：" +
+            error.message,
+            false
+        );
+
+    }
+    finally {
+
+        uploadButton.disabled =
+            false;
+
+        uploadButton.textContent =
+            "上传并解析简历";
+
+    }
+}
+
+
+// =====================================================
+// 开始面试
+// =====================================================
+
+startInterviewButton.addEventListener(
+    "click",
+    startInterview
+);
+
+
+async function startInterview() {
+
+    stopInterviewTimer();
+    answerPhase = "idle";
+    answerEnding = false;
+    setEndAnswerButton(false);
+
+    const jobRequirement =
+        document
+            .getElementById("jobRequirement")
+            .value
+            .trim();
+
+    if (!savedJobRequirementId || jobRequirementFormDirty) {
+        alert("请先保存并选择一份招聘需求，再开始面试");
+
+        return;
+    }
+
+    if (!currentResumeText) {
+
+        alert("请先上传并解析简历");
+
+        return;
+    }
+
+    startInterviewButton.disabled =
+        true;
+
+    startInterviewButton.textContent =
+        "正在进入面试……";
+
+    try {
+
+        const response =
+            await fetch(
+                "/start-interview",
+                {
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type":
+                            "application/json"
+                    },
+
+                    body:
+                        JSON.stringify({
+
+                            job_requirement:
+                                jobRequirement,
+
+                            job_requirement_id:
+                                savedJobRequirementId,
+
+                            resume_text:
+                                currentResumeText,
+
+                            candidate_id:
+                                currentCandidateId,
+
+                            resume_id:
+                                currentResumeId
+
+                        })
+                }
+            );
+
+        const data =
+            await response.json();
+
+        if (!response.ok) {
+
+            throw new Error(
+                data.detail ||
+                "启动面试失败"
+            );
+        }
+
+        currentSessionId =
+            data.session_id;
+
+        currentRound = 1;
+
+        document
+            .getElementById("setupPage")
+            .style.display = "none";
+
+        document
+            .getElementById("interviewRoom")
+            .style.display = "block";
+
+        document.body.classList.add(
+            "interview-active"
+        );
+
+        document
+            .getElementById("interviewJob")
+            .textContent =
+            "当前岗位：" +
+            data.job_name;
+
+        showQuestion(
+            data.question,
+            data.phase
+        );
+
+        liveAnswer.textContent =
+            "AI正在准备第一道问题……";
+
+        transcriptBox.textContent =
+            "AI正在准备问题……";
+
+        transcriptState.textContent =
+            "等待AI提问";
+
+        voiceStatus.textContent =
+            "语音系统已连接";
+
+        voiceTip.textContent =
+            "AI正在准备第一道问题，请稍候";
+
+        setAIState(
+            "准备中",
+            "active"
+        );
+
+        setAITip(
+            "AI正在准备第一道问题，请稍候……"
+        );
+
+        setProcess("question");
+
+        resetVisionUI();
+
+        if (data.finished === true) {
+
+            showFinalResult(
+                data.evaluation
+            );
+
+            return;
+        }
+
+        window.scrollTo({
+            top: 0,
+            behavior: "instant"
+        });
+
+        await startCamera();
+
+        await connectRealtimeVoice();
+
+    }
+    catch (error) {
+
+        console.error(
+            "[INTERVIEW] 启动失败",
+            error
+        );
+
+        alert(
+            "启动面试失败：" +
+            error.message
+        );
+
+        startInterviewButton.disabled =
+            false;
+
+        startInterviewButton.textContent =
+            "开始面试";
+
+    }
+}
+
+
+// =====================================================
+// AI当前提示
+// =====================================================
+
+function setAITip(text) {
+
+    if (aiCurrentTip) {
+
+        aiCurrentTip.textContent =
+            text || "";
+
+    }
+
+}
+
+
+// =====================================================
+// 重置视觉UI
+// =====================================================
+
+function resetVisionUI() {
+
+    personCountBadge.textContent =
+        "👤 人数：--";
+
+    personDetectBadge.textContent =
+        "● 人员：--";
+
+    faceDetectBadge.textContent =
+        "🙂 面部：--";
+
+    personDetectBadge.className =
+        "vision-badge detected";
+
+    faceDetectBadge.className =
+        "vision-badge detected";
+
+    visionStatus.textContent =
+        "正在准备摄像头……";
+
+    visionResult.textContent =
+        "视觉检测等待中……";
+
+    visionMonitorState.textContent =
+        "等待检测";
+
+    visionMainState.textContent =
+        "等待检测";
+
+    visionPersonCount.textContent =
+        "--";
+
+    visionPersonCount.className =
+        "vision-info-value neutral";
+
+    visionPersonDetected.textContent =
+        "--";
+
+    visionPersonDetected.className =
+        "vision-info-value neutral";
+
+    visionFaceDetected.textContent =
+        "--";
+
+    visionFaceDetected.className =
+        "vision-info-value neutral";
+
+    visionHeadDirection.textContent =
+        "--";
+
+    visionHeadDirection.className =
+        "vision-info-value neutral";
+
+    visionBehavior.textContent =
+        "--";
+
+    visionBehavior.className =
+        "vision-info-value normal";
+
+    visionBehaviorDuration.textContent =
+        "--";
+
+    visionBehaviorDuration.className =
+        "vision-info-value neutral";
+
+    /* =================================================
+       新增：重置服装识别
+    ================================================= */
+
+    if (visionClothing) {
+
+        visionClothing.textContent =
+            "等待检测";
+
+        visionClothing.className =
+            "clothing-main-value unknown";
+
+    }
+
+}
+
+
+// =====================================================
+// 摄像头
+// =====================================================
+
+async function startCamera() {
+
+    if (cameraRunning) {
+        return;
+    }
+
+    if (cameraStarting) {
+        return;
+    }
+
+    cameraStarting = true;
+
+    try {
+
+        console.log(
+            "[VISION] 请求摄像头权限"
+        );
+
+        visionStatus.textContent =
+            "正在请求摄像头权限……";
+
+        videoMediaStream =
+            await navigator.mediaDevices.getUserMedia({
+
+                video: {
+
+                    width: {
+                        ideal: 640
+                    },
+
+                    height: {
+                        ideal: 480
+                    },
+
+                    frameRate: {
+                        ideal: 15,
+                        max: 20
+                    }
+
+                },
+
+                audio: false
+
+            });
+
+        cameraVideo.srcObject =
+            videoMediaStream;
+
+        await cameraVideo.play();
+
+        cameraOff.style.display =
+            "none";
+
+        cameraRunning = true;
+
+        visionStatus.textContent =
+            "摄像头已连接";
+
+        visionResult.textContent =
+            "正在连接视觉检测服务……";
+
+        console.log(
+            "[VISION] 摄像头启动成功"
+        );
+
+        await connectVisionWebSocket();
+
+    }
+    catch (error) {
+
+        console.error(
+            "[VISION] 摄像头启动失败：",
+            error
+        );
+
+        cameraRunning = false;
+
+        visionStatus.textContent =
+            "摄像头启动失败";
+
+        cameraOff.textContent =
+            "无法访问摄像头，请检查浏览器摄像头权限";
+
+        cameraOff.style.display =
+            "flex";
+
+        visionResult.textContent =
+            "视觉检测未启动";
+
+        visionMonitorState.textContent =
+            "摄像头不可用";
+
+        visionMainState.textContent =
+            "摄像头不可用";
+
+        if (visionClothing) {
+
+            visionClothing.textContent =
+                "摄像头不可用";
+
+            visionClothing.className =
+                "clothing-main-value unknown";
+
+        }
+
+    }
+    finally {
+
+        cameraStarting = false;
+
+    }
+}
+
+
+// =====================================================
+// 视觉 WebSocket
+// =====================================================
+
+async function connectVisionWebSocket() {
+
+    if (!currentSessionId) {
+
+        console.warn(
+            "[VISION] 没有 session_id"
+        );
+
+        return;
+    }
+
+    const protocol =
+        location.protocol === "https:"
+            ? "wss:"
+            : "ws:";
+
+    const wsUrl =
+        protocol +
+        "//" +
+        location.host +
+        "/ws/vision/" +
+        currentSessionId;
+
+    console.log(
+        "[VISION] 正在连接：",
+        wsUrl
+    );
+
+    visionSocket =
+        new WebSocket(wsUrl);
+
+    visionSocket.binaryType =
+        "arraybuffer";
+
+    visionSocket.onopen =
+        function () {
+
+            console.log(
+                "[VISION] WebSocket 已连接"
+            );
+
+            visionStatus.textContent =
+                "视觉检测已连接";
+
+            visionMonitorState.textContent =
+                "检测运行中";
+
+            visionMainState.textContent =
+                "视觉检测运行中";
+
+            if (visionClothing) {
+
+                visionClothing.textContent =
+                    "正在识别……";
+
+                visionClothing.className =
+                    "clothing-main-value unknown";
+
+            }
+
+            visionResult.textContent =
+                "视觉检测正在运行……";
+
+            startCameraCapture();
+
+        };
+
+
+    visionSocket.onmessage =
+        function (event) {
+
+            if (
+                typeof event.data !==
+                "string"
+            ) {
+                return;
+            }
+
+            let data;
+
+            try {
+
+                data =
+                    JSON.parse(
+                        event.data
+                    );
+
+            }
+            catch (error) {
+
+                console.error(
+                    "[VISION] JSON解析失败",
+                    error
+                );
+
+                return;
+            }
+
+            console.log(
+                "[VISION 收到]",
+                data
+            );
+
+
+            if (
+                data.type ===
+                "vision_result"
+            ) {
+
+                cameraProcessedCount =
+                    data.processed_count ||
+                    cameraProcessedCount;
+
+                visionStatus.textContent =
+                    "视觉检测运行中";
+
+                visionMonitorState.textContent =
+                    "实时检测";
+
+
+                // =================================================
+                // 人数
+                // =================================================
+
+                let personCount = 0;
+
+                if (
+                    typeof data.person_count ===
+                    "number"
+                ) {
+
+                    personCount =
+                        data.person_count;
+
+                }
+
+                personCountBadge.textContent =
+                    "👤 人数：" +
+                    personCount;
+
+                visionPersonCount.textContent =
+                    personCount +
+                    " 人";
+
+
+                // =================================================
+                // 人员检测
+                // =================================================
+
+                const personDetected =
+                    data.person_detected === true;
+
+                if (personDetected) {
+
+                    personDetectBadge.textContent =
+                        "● 人员：已检测";
+
+                    personDetectBadge.className =
+                        "vision-badge detected";
+
+                    visionPersonDetected.textContent =
+                        "已检测";
+
+                    visionPersonDetected.className =
+                        "vision-info-value normal";
+
+                }
+                else {
+
+                    personDetectBadge.textContent =
+                        "● 人员：未检测";
+
+                    personDetectBadge.className =
+                        "vision-badge not-detected";
+
+                    visionPersonDetected.textContent =
+                        "未检测";
+
+                    visionPersonDetected.className =
+                        "vision-info-value danger";
+
+                }
+
+
+                // =================================================
+                // 面部检测
+                // =================================================
+
+                const faceDetected =
+                    data.face_detected === true;
+
+                if (faceDetected) {
+
+                    faceDetectBadge.textContent =
+                        "🙂 面部：已检测";
+
+                    faceDetectBadge.className =
+                        "vision-badge detected";
+
+                    visionFaceDetected.textContent =
+                        "已检测";
+
+                    visionFaceDetected.className =
+                        "vision-info-value normal";
+
+                }
+                else {
+
+                    faceDetectBadge.textContent =
+                        "🙂 面部：未检测";
+
+                    faceDetectBadge.className =
+                        "vision-badge not-detected";
+
+                    visionFaceDetected.textContent =
+                        "未检测";
+
+                    visionFaceDetected.className =
+                        "vision-info-value danger";
+
+                }
+
+
+                // =================================================
+                // 面部方向
+                // =================================================
+
+                const direction =
+                    data.head_direction ||
+                    "unknown";
+
+                const directionText =
+                    formatHeadDirection(
+                        direction
+                    );
+
+                visionHeadDirection.textContent =
+                    directionText;
+
+                if (
+                    direction === "forward"
+                ) {
+
+                    visionHeadDirection.className =
+                        "vision-info-value normal";
+
+                }
+                else if (
+                    direction === "unknown"
+                ) {
+
+                    visionHeadDirection.className =
+                        "vision-info-value neutral";
+
+                }
+                else {
+
+                    visionHeadDirection.className =
+                        "vision-info-value warning";
+
+                }
+
+
+                // =================================================
+                // 行为
+                // =================================================
+
+                const behaviorState =
+                    data.behavior_state ||
+                    "normal";
+
+                const behaviorLabel =
+                    data.behavior_label ||
+                    formatBehaviorLabel(
+                        behaviorState
+                    );
+
+                visionBehavior.textContent =
+                    behaviorLabel;
+
+                updateBehaviorStyle(
+                    behaviorState
+                );
+
+
+                // =================================================
+                // 持续时间
+                // =================================================
+
+                const behaviorDuration =
+                    Number(
+                        data.behavior_duration
+                    );
+
+                if (
+                    Number.isFinite(
+                        behaviorDuration
+                    )
+                ) {
+
+                    visionBehaviorDuration.textContent =
+                        behaviorDuration.toFixed(1) +
+                        " 秒";
+
+                }
+                else {
+
+                    visionBehaviorDuration.textContent =
+                        "--";
+
+                }
+
+
+                // =================================================
+                // 新增：服装识别
+                // =================================================
+
+                updateClothingUI(
+                    data
+                );
+
+
+                // =================================================
+                // 中间栏总体状态
+                // =================================================
+
+                if (!personDetected) {
+
+                    visionMainState.textContent =
+                        "未检测到面试者";
+
+                }
+                else if (!faceDetected) {
+
+                    visionMainState.textContent =
+                        "未检测到面部";
+
+                }
+                else if (
+                    behaviorState !== "normal"
+                ) {
+
+                    visionMainState.textContent =
+                        behaviorLabel;
+
+                }
+                else {
+
+                    visionMainState.textContent =
+                        "面试状态正常";
+
+                }
+
+
+                // =================================================
+                // 视频底部摘要
+                // =================================================
+
+                let resultText =
+                    "人员：" +
+                    personCount +
+                    " 人";
+
+                resultText +=
+                    " ｜ " +
+                    (
+                        personDetected
+                            ? "人员已检测"
+                            : "未检测到人员"
+                    );
+
+                resultText +=
+                    " ｜ 面部：" +
+                    (
+                        faceDetected
+                            ? "已检测"
+                            : "未检测"
+                    );
+
+                if (faceDetected) {
+
+                    resultText +=
+                        " ｜ " +
+                        directionText;
+
+                }
+
+                resultText +=
+                    " ｜ 行为：" +
+                    behaviorLabel;
+
+
+                // =================================================
+                // 新增：把服装加入视频底部摘要
+                // =================================================
+
+                const clothingText =
+                    getClothingDisplayText(
+                        data
+                    );
+
+                if (clothingText) {
+
+                    resultText +=
+                        " ｜ 着装：" +
+                        clothingText;
+
+                }
+
+                visionResult.textContent =
+                    resultText;
+
+            }
+
+
+            if (
+                data.type ===
+                "vision_error"
+            ) {
+
+                console.error(
+                    "[VISION] 后端检测错误：",
+                    data.message
+                );
+
+                visionStatus.textContent =
+                    "视觉检测异常";
+
+                visionMonitorState.textContent =
+                    "检测异常";
+
+                visionMainState.textContent =
+                    "视觉检测异常";
+
+                visionResult.textContent =
+                    data.message ||
+                    "视觉检测失败";
+
+                personCountBadge.textContent =
+                    "👤 人数：--";
+
+                personDetectBadge.textContent =
+                    "● 人员：--";
+
+                faceDetectBadge.textContent =
+                    "🙂 面部：--";
+
+                visionPersonCount.textContent =
+                    "--";
+
+                visionPersonDetected.textContent =
+                    "--";
+
+                visionFaceDetected.textContent =
+                    "--";
+
+                visionHeadDirection.textContent =
+                    "--";
+
+                visionBehavior.textContent =
+                    "--";
+
+                visionBehaviorDuration.textContent =
+                    "--";
+
+
+                /* =================================================
+                   新增：服装检测异常
+                ================================================= */
+
+                if (visionClothing) {
+
+                    visionClothing.textContent =
+                        "服装检测异常";
+
+                    visionClothing.className =
+                        "clothing-main-value warning";
+
+                }
+
+            }
+
+        };
+
+
+    visionSocket.onclose =
+        function () {
+
+            console.log(
+                "[VISION] WebSocket 已断开"
+            );
+
+            stopCameraCapture();
+
+            if (cameraRunning) {
+
+                visionStatus.textContent =
+                    "视觉连接已断开";
+
+                visionMonitorState.textContent =
+                    "连接断开";
+
+                visionMainState.textContent =
+                    "视觉连接已断开";
+
+            }
+
+        };
+
+
+    visionSocket.onerror =
+        function (error) {
+
+            console.error(
+                "[VISION] WebSocket错误",
+                error
+            );
+
+            visionStatus.textContent =
+                "视觉连接错误";
+
+            visionMonitorState.textContent =
+                "连接错误";
+
+            visionMainState.textContent =
+                "视觉连接错误";
+
+            if (visionClothing) {
+
+                visionClothing.textContent =
+                    "服装检测连接错误";
+
+                visionClothing.className =
+                    "clothing-main-value warning";
+
+            }
+
+        };
+
+}
+
+
+// =====================================================
+// 新增：更新服装识别UI
+// =====================================================
+
+function updateClothingUI(data) {
+
+    if (!visionClothing) {
+        return;
+    }
+
+
+    /*
+       后端 ClothingDetector 返回：
+
+       clothing_types:
+       [
+           "衬衫",
+           "长裤"
+       ]
+
+       appearance_label:
+       "识别到：衬衫、长裤等"
+
+       appearance_state:
+       "clothing_detected"
+    */
+
+
+    const clothingTypes =
+        Array.isArray(
+            data.clothing_types
+        )
+            ? data.clothing_types
+            : [];
+
+
+    const appearanceLabel =
+        data.appearance_label ||
+        "";
+
+
+    const appearanceState =
+        data.appearance_state ||
+        "";
+
+
+    // -------------------------------------------------
+    // 有明确服装类型
+    // -------------------------------------------------
+
+    if (
+        clothingTypes.length > 0
+    ) {
+
+        const displayText =
+            clothingTypes.join("、");
+
+        visionClothing.textContent =
+            displayText;
+
+        visionClothing.className =
+            "clothing-main-value detected";
+
+        return;
+
+    }
+
+
+    // -------------------------------------------------
+    // 后端有 appearance_label
+    // -------------------------------------------------
+
+    if (appearanceLabel) {
+
+        visionClothing.textContent =
+            appearanceLabel;
+
+        if (
+            appearanceState ===
+            "accessories_detected"
+        ) {
+
+            visionClothing.className =
+                "clothing-main-value warning";
+
+        }
+        else {
+
+            visionClothing.className =
+                "clothing-main-value unknown";
+
+        }
+
+        return;
+
+    }
+
+
+    // -------------------------------------------------
+    // 没有识别结果
+    // -------------------------------------------------
+
+    visionClothing.textContent =
+        "暂未识别到明确衣物类型";
+
+    visionClothing.className =
+        "clothing-main-value unknown";
+
+}
+
+
+// =====================================================
+// 新增：获取服装摘要文字
+// =====================================================
+
+function getClothingDisplayText(data) {
+
+    const clothingTypes =
+        Array.isArray(
+            data.clothing_types
+        )
+            ? data.clothing_types
+            : [];
+
+
+    if (
+        clothingTypes.length > 0
+    ) {
+
+        return clothingTypes.join("、");
+
+    }
+
+
+    if (
+        data.appearance_label
+    ) {
+
+        return data.appearance_label;
+
+    }
+
+
+    return "";
+
+}
+
+
+// =====================================================
+// 摄像头帧采集
+// =====================================================
+
+function startCameraCapture() {
+
+    stopCameraCapture();
+
+    if (!cameraRunning) {
+        return;
+    }
+
+    cameraFrameCount = 0;
+
+    cameraProcessedCount = 0;
+
+    cameraCaptureTimer =
+        setInterval(
+            captureAndSendCameraFrame,
+            500
+        );
+
+    console.log(
+        "[VISION] 摄像头帧采集已启动：2 FPS"
+    );
+
+}
+
+
+// =====================================================
+// 截取并发送一帧
+// =====================================================
+
+function captureAndSendCameraFrame() {
+
+    if (!cameraRunning) {
+        return;
+    }
+
+    if (!visionSocket) {
+        return;
+    }
+
+    if (
+        visionSocket.readyState !==
+        WebSocket.OPEN
+    ) {
+        return;
+    }
+
+    if (
+        !cameraVideo.videoWidth ||
+        !cameraVideo.videoHeight
+    ) {
+        return;
+    }
+
+    const width =
+        cameraVideo.videoWidth;
+
+    const height =
+        cameraVideo.videoHeight;
+
+    cameraCanvas.width =
+        width;
+
+    cameraCanvas.height =
+        height;
+
+    cameraContext.drawImage(
+        cameraVideo,
+        0,
+        0,
+        width,
+        height
+    );
+
+    cameraCanvas.toBlob(
+        async function(blob) {
+
+            if (!blob) {
+                return;
+            }
+
+            if (
+                !visionSocket ||
+                visionSocket.readyState !==
+                WebSocket.OPEN
+            ) {
+                return;
+            }
+
+            try {
+
+                const buffer =
+                    await blob.arrayBuffer();
+
+                visionSocket.send(
+                    buffer
+                );
+
+                cameraFrameCount++;
+
+                if (
+                    cameraFrameCount % 10 ===
+                    0
+                ) {
+
+                    console.log(
+                        "[VISION] 已发送帧：",
+                        cameraFrameCount
+                    );
+
+                }
+
+            }
+            catch (error) {
+
+                console.error(
+                    "[VISION] 视频帧发送失败",
+                    error
+                );
+
+            }
+
+        },
+        "image/jpeg",
+        0.55
+    );
+
+}
+
+
+// =====================================================
+// 停止帧采集
+// =====================================================
+
+function stopCameraCapture() {
+
+    if (cameraCaptureTimer) {
+
+        clearInterval(
+            cameraCaptureTimer
+        );
+
+        cameraCaptureTimer = null;
+
+    }
+
+}
+
+
+// =====================================================
+// 停止摄像头
+// =====================================================
+
+function stopCamera() {
+
+    console.log(
+        "[VISION] 正在关闭摄像头"
+    );
+
+    cameraRunning = false;
+
+    stopCameraCapture();
+
+    if (visionSocket) {
+
+        try {
+
+            if (
+                visionSocket.readyState ===
+                WebSocket.OPEN
+            ) {
+
+                visionSocket.send(
+                    "stop"
+                );
+
+            }
+
+            visionSocket.close();
+
+        }
+        catch (e) {
+
+            console.warn(
+                "[VISION] 关闭WebSocket失败",
+                e
+            );
+
+        }
+
+        visionSocket = null;
+
+    }
+
+    if (videoMediaStream) {
+
+        videoMediaStream
+            .getTracks()
+            .forEach(
+                function(track) {
+
+                    track.stop();
+
+                }
+            );
+
+        videoMediaStream = null;
+
+    }
+
+    if (cameraVideo) {
+
+        cameraVideo.srcObject = null;
+
+    }
+
+    cameraOff.textContent =
+        "摄像头已关闭";
+
+    cameraOff.style.display =
+        "flex";
+
+    visionStatus.textContent =
+        "摄像头已关闭";
+
+    visionMonitorState.textContent =
+        "摄像头已关闭";
+
+    visionMainState.textContent =
+        "摄像头已关闭";
+
+    personCountBadge.textContent =
+        "👤 人数：--";
+
+    personDetectBadge.textContent =
+        "● 人员：--";
+
+    faceDetectBadge.textContent =
+        "🙂 面部：--";
+
+    visionPersonCount.textContent =
+        "--";
+
+    visionPersonDetected.textContent =
+        "--";
+
+    visionFaceDetected.textContent =
+        "--";
+
+    visionHeadDirection.textContent =
+        "--";
+
+    visionBehavior.textContent =
+        "--";
+
+    visionBehaviorDuration.textContent =
+        "--";
+
+
+    /* =================================================
+       新增：关闭摄像头时重置服装
+    ================================================= */
+
+    if (visionClothing) {
+
+        visionClothing.textContent =
+            "摄像头已关闭";
+
+        visionClothing.className =
+            "clothing-main-value unknown";
+
+    }
+
+}
+
+
+// =====================================================
+// 实时语音 WebSocket
+// =====================================================
+
+async function connectRealtimeVoice() {
+
+    const protocol =
+        location.protocol === "https:"
+            ? "wss:"
+            : "ws:";
+
+    const wsUrl =
+        protocol +
+        "//" +
+        location.host +
+        "/ws/interview/" +
+        currentSessionId;
+
+    console.log(
+        "[WS] 正在连接：",
+        wsUrl
+    );
+
+    socket =
+        new WebSocket(wsUrl);
+
+    socket.binaryType =
+        "arraybuffer";
+
+    socket.onopen =
+        function () {
+
+            console.log(
+                "[WS] 已连接"
+            );
+
+            voiceStatus.textContent =
+                "语音系统已连接";
+
+            voiceTip.textContent =
+                "AI正在准备第一道问题，请稍候";
+
+            setAIState(
+                "AI提问",
+                "active"
+            );
+
+            setAITip(
+                "AI正在准备第一道问题，请稍候……"
+            );
+
+            setProcess(
+                "question"
+            );
+
+            waitingForAIAudio = true;
+
+        };
+
+
+    socket.onmessage =
+        async function(event) {
+
+            if (
+                typeof event.data !==
+                "string"
+            ) {
+                return;
+            }
+
+            let data;
+
+            try {
+
+                data =
+                    JSON.parse(
+                        event.data
+                    );
+
+            }
+            catch (error) {
+
+                console.error(
+                    "[WS] JSON解析失败",
+                    error
+                );
+
+                return;
+            }
+
+            console.log(
+                "[WS 收到]",
+                data
+            );
+
+
+            if (
+                data.type ===
+                "ready"
+            ) {
+
+                voiceStatus.textContent =
+                    "AI正在说话";
+
+                voiceTip.textContent =
+                    "请先听完AI面试官的问题";
+
+                setAIState(
+                    "AI提问",
+                    "active"
+                );
+
+                setAITip(
+                    "请先听完AI面试官的问题。"
+                );
+
+                setProcess(
+                    "question"
+                );
+
+                waitingForAIAudio = true;
+
+                return;
+
+            }
+
+
+            if (
+                data.type ===
+                "asr_interim"
+            ) {
+
+                if (
+                    data.text &&
+                    answerPhase === "answering" &&
+                    !sessionIsProcessing() &&
+                    !aiAudioPlaying
+                ) {
+
+                    liveAnswer.textContent =
+                        data.text;
+
+                    transcriptBox.textContent =
+                        data.text;
+
+                    transcriptBox.className =
+                        "transcript-box interim";
+
+                    transcriptState.textContent =
+                        "正在识别……";
+
+                    voiceStatus.textContent =
+                        "正在识别您的回答";
+
+                    voiceTip.textContent =
+                        "可以继续说，不需要停下来等识别";
+
+                    setAIState(
+                        "正在聆听",
+                        "listening"
+                    );
+
+                    setAITip(
+                        "正在实时识别您的回答，可以继续说话。"
+                    );
+
+                    setProcess(
+                        "listen"
+                    );
+
+                }
+
+                return;
+
+            }
+
+
+            if (
+                data.type ===
+                "user_text"
+            ) {
+
+                liveAnswer.textContent =
+                    data.text;
+
+                transcriptBox.textContent =
+                    data.text;
+
+                transcriptBox.className =
+                    "transcript-box";
+
+                transcriptState.textContent =
+                    "回答已确认";
+
+                setAIState(
+                    "回答已确认",
+                    "active"
+                );
+
+                setAITip(
+                    "已收到您的回答，AI正在准备下一步。"
+                );
+
+                return;
+
+            }
+
+
+            if (
+                data.type ===
+                "thinking"
+            ) {
+
+                stopInterviewTimer();
+                stopMicrophone();
+                answerPhase = "submitting";
+                answerEnding = true;
+                setEndAnswerButton(false);
+
+                aiAudioPlaying = false;
+
+                waitingForAIAudio = false;
+
+                thinking.style.display =
+                    "block";
+
+                voiceStatus.textContent =
+                    "AI正在思考";
+
+                voiceTip.textContent =
+                    "正在分析您的回答，请稍候……";
+
+                setAIState(
+                    "AI分析中",
+                    "thinking"
+                );
+
+                setAITip(
+                    "正在分析您的回答，请稍候……"
+                );
+
+                setProcess(
+                    "think"
+                );
+
+                transcriptState.textContent =
+                    "AI正在分析";
+
+                if (asrHint) {
+
+                    asrHint.textContent =
+                        "";
+
+                }
+
+                return;
+
+            }
+
+
+            if (
+                data.type ===
+                "question"
+            ) {
+
+                stopInterviewTimer();
+                stopMicrophone();
+                answerEnding = false;
+                answerPhase = "idle";
+                setEndAnswerButton(false);
+                updateInterviewTimer(
+                    "等待AI提问",
+                    THINKING_SECONDS,
+                    "AI念完问题后，将有20秒思考时间"
+                );
+
+                aiAudioPlaying = false;
+
+                waitingForAIAudio = true;
+
+                thinking.style.display =
+                    "none";
+
+                currentRound =
+                    data.round ||
+                    currentRound;
+
+                showQuestion(
+                    data.question,
+                    data.phase
+                );
+
+                liveAnswer.textContent =
+                    "AI正在提问……";
+
+                transcriptBox.textContent =
+                    "AI正在提问……";
+
+                transcriptBox.className =
+                    "transcript-box";
+
+                transcriptState.textContent =
+                    "AI正在提问";
+
+                voiceStatus.textContent =
+                    "AI正在说话";
+
+                voiceTip.textContent =
+                    "请听完AI面试官的问题";
+
+                setAIState(
+                    "AI提问",
+                    "active"
+                );
+
+                setAITip(
+                    "AI正在提问，请先听完问题。"
+                );
+
+                setProcess(
+                    "question"
+                );
+
+                if (data.audio) {
+
+                    await playAudioBase64(
+                        data.audio,
+                        data.audio_type
+                    );
+
+                }
+                else {
+
+                    console.warn(
+                        "[TTS] 当前问题没有音频"
+                    );
+
+                    if (data.tts_error) {
+
+                        console.error(
+                            "[TTS] 错误：",
+                            data.tts_error
+                        );
+
+                    }
+
+                }
+
+                waitingForAIAudio = false;
+
+                aiAudioPlaying = false;
+
+                // AI语音真正播放完成后，开始20秒思考倒计时。
+                // 倒计时归零才通知后端启动本轮ASR。
+                startThinkingCountdown();
+
+                return;
+
+            }
+
+
+            if (
+                data.type ===
+                "listening"
+            ) {
+
+                if (data.enabled) {
+
+                    voiceStatus.textContent =
+                        "正在聆听";
+
+                    voiceTip.textContent =
+                        "可以直接说话，系统会实时识别您的语音";
+
+                    setAIState(
+                        "正在聆听",
+                        "listening"
+                    );
+
+                    setAITip(
+                        "请直接回答，系统正在实时识别。"
+                    );
+
+                    setProcess(
+                        "listen"
+                    );
+
+                    // 后端确认ASR已经启动后，才正式开始180秒回答计时
+                    if (
+                        answerPhase === "starting" &&
+                        !answerEnding
+                    ) {
+                        answerPhase = "answering";
+                        answerStartedAt = Date.now();
+                        startAnswerCountdown();
+                        await startMicrophone();
+                    }
+
+                }
+                else {
+                    // 后端通知停止监听时，保持前端麦克风停止
+                    if (answerPhase === "answering") {
+                        stopMicrophone();
+                    }
+                }
+
+                return;
+
+            }
+
+
+            if (
+                data.type ===
+                "asr_status"
+            ) {
+
+                console.log(
+                    "[ASR状态]",
+                    data
+                );
+
+                return;
+
+            }
+
+
+            if (
+                data.type ===
+                "finished"
+            ) {
+
+                stopInterviewTimer();
+                answerPhase = "idle";
+                answerEnding = true;
+                setEndAnswerButton(false);
+                stopMicrophone();
+
+                stopCamera();
+
+                aiAudioPlaying = false;
+
+                waitingForAIAudio = false;
+
+                voiceStatus.textContent =
+                    "面试结束";
+
+                voiceTip.textContent =
+                    "正在生成最终评价……";
+
+                setAIState(
+                    "面试结束",
+                    "active"
+                );
+
+                setAITip(
+                    "10轮面试已完成，正在生成最终评价……"
+                );
+
+                thinking.style.display =
+                    "none";
+
+                if (asrHint) {
+
+                    asrHint.textContent =
+                        "";
+
+                }
+
+                showFinalResult(
+                    data.evaluation
+                );
+
+                return;
+
+            }
+
+
+            if (
+                data.type ===
+                "error"
+            ) {
+
+                console.error(
+                    "[WS错误]",
+                    data.message
+                );
+
+                voiceStatus.textContent =
+                    "发生错误";
+
+                voiceTip.textContent =
+                    data.message;
+
+                transcriptState.textContent =
+                    "发生错误";
+
+                setAIState(
+                    "发生错误",
+                    "thinking"
+                );
+
+                setAITip(
+                    data.message ||
+                    "面试系统发生错误。"
+                );
+
+                stopInterviewTimer();
+                setEndAnswerButton(false);
+                stopMicrophone();
+
+                return;
+
+            }
+
+        };
+
+
+    socket.onclose =
+        function() {
+
+            console.log(
+                "[WS] 已断开"
+            );
+
+            stopMicrophone();
+
+            aiAudioPlaying = false;
+
+            waitingForAIAudio = false;
+
+        };
+
+
+    socket.onerror =
+        function(error) {
+
+            console.error(
+                "[WS] 错误",
+                error
+            );
+
+        };
+
+}
+
+
+// =====================================================
+// AI状态
+// =====================================================
+
+function setAIState(
+    text,
+    stateClass
+) {
+
+    aiState.textContent =
+        text;
+
+    aiState.className =
+        "ai-state " +
+        (stateClass || "active");
+
+}
+
+
+// =====================================================
+// 面试流程状态
+// =====================================================
+
+function setProcess(
+    current
+) {
+
+    const items = [
+        processQuestion,
+        processListen,
+        processThink,
+        processNext
+    ];
+
+    items.forEach(
+        function(item) {
+
+            item.classList.remove(
+                "active"
+            );
+
+        }
+    );
+
+    if (
+        current ===
+        "question"
+    ) {
+
+        processQuestion.classList.add(
+            "active"
+        );
+
+    }
+    else if (
+        current ===
+        "listen"
+    ) {
+
+        processListen.classList.add(
+            "active"
+        );
+
+    }
+    else if (
+        current ===
+        "think"
+    ) {
+
+        processThink.classList.add(
+            "active"
+        );
+
+    }
+    else if (
+        current ===
+        "next"
+    ) {
+
+        processNext.classList.add(
+            "active"
+        );
+
+    }
+
+}
+
+
+// =====================================================
+// 判断是否正在处理
+// =====================================================
+
+function sessionIsProcessing() {
+
+    return (
+        thinking.style.display ===
+        "block"
+    );
+
+}
+
+
+// =====================================================
+// 面部方向中文转换
+// =====================================================
+
+function formatHeadDirection(
+    direction
+) {
+
+    switch (direction) {
+
+        case "forward":
+            return "正视前方";
+
+        case "left":
+            return "向左看";
+
+        case "right":
+            return "向右看";
+
+        case "down":
+            return "低头";
+
+        case "up":
+            return "抬头";
+
+        case "unknown":
+        default:
+            return "无法判断";
+
+    }
+
+}
+
+
+// =====================================================
+// 行为状态中文转换
+// =====================================================
+
+function formatBehaviorLabel(
+    state
+) {
+
+    switch (state) {
+
+        case "normal":
+            return "正常";
+
+        case "looking_left":
+            return "向左看";
+
+        case "looking_right":
+            return "向右看";
+
+        case "looking_down":
+            return "低头";
+
+        case "looking_up":
+            return "抬头";
+
+        case "phone_detected":
+            return "检测到手机";
+
+        case "multiple_person":
+            return "检测到多人";
+
+        case "multiple_persons":
+            return "检测到多人";
+
+        case "no_person":
+            return "未检测到人员";
+
+        case "face_lost":
+            return "未检测到面部";
+
+        default:
+            return state || "正常";
+
+    }
+
+}
+
+
+// =====================================================
+// 行为状态样式
+// =====================================================
+
+function updateBehaviorStyle(
+    state
+) {
+
+    visionBehavior.className =
+        "vision-info-value";
+
+    if (
+        state === "normal"
+    ) {
+
+        visionBehavior.classList.add(
+            "normal"
+        );
+
+        return;
+
+    }
+
+    if (
+        state === "looking_left" ||
+        state === "looking_right" ||
+        state === "looking_down" ||
+        state === "looking_up"
+    ) {
+
+        visionBehavior.classList.add(
+            "warning"
+        );
+
+        return;
+
+    }
+
+    if (
+        state === "phone_detected" ||
+        state === "multiple_person" ||
+        state === "multiple_persons" ||
+        state === "no_person" ||
+        state === "face_lost"
+    ) {
+
+        visionBehavior.classList.add(
+            "danger"
+        );
+
+        return;
+
+    }
+
+    visionBehavior.classList.add(
+        "neutral"
+    );
+
+}
+
+
+// =====================================================
+// 思考倒计时 / 回答计时 / 手动提交
+// =====================================================
+
+function formatTimer(seconds) {
+    const safe = Math.max(0, Math.ceil(seconds));
+    const minutes = Math.floor(safe / 60);
+    const remainder = safe % 60;
+    return String(minutes).padStart(2, "0") + ":" +
+        String(remainder).padStart(2, "0");
+}
+
+function stopInterviewTimer() {
+    if (interviewTimerInterval) {
+        clearInterval(interviewTimerInterval);
+        interviewTimerInterval = null;
+    }
+    interviewTimerDeadline = 0;
+}
+
+function updateInterviewTimer(label, seconds, hint) {
+    if (answerTimerLabel) answerTimerLabel.textContent = label || "";
+    if (answerTimerValue) answerTimerValue.textContent = formatTimer(seconds);
+    if (answerTimerHint) answerTimerHint.textContent = hint || "";
+}
+
+function setEndAnswerButton(enabled) {
+    if (!endAnswerButton) return;
+    endAnswerButton.style.display = enabled ? "block" : "none";
+    endAnswerButton.disabled = !enabled;
+    endAnswerButton.style.opacity = enabled ? "1" : ".55";
+    const dock = document.getElementById("answerActionDock");
+    if (dock) dock.classList.toggle("is-visible", enabled);
+}
+
+function startThinkingCountdown() {
+    stopInterviewTimer();
+    answerEnding = false;
+    answerPhase = "thinking";
+    setEndAnswerButton(false);
+
+    voiceStatus.textContent = "思考时间";
+    voiceTip.textContent = "您有20秒组织语言，倒计时结束后自动开始语音识别。";
+    liveAnswer.textContent = "请思考如何回答，暂未开始语音识别。";
+    transcriptBox.textContent = "思考阶段：语音识别尚未开始";
+    transcriptBox.className = "transcript-box";
+    transcriptState.textContent = "思考中";
+    setAIState("思考中", "thinking");
+    setAITip("请利用20秒思考时间组织回答，倒计时结束后自动开始识别。");
+    setProcess("listen");
+
+    interviewTimerDeadline = Date.now() + THINKING_SECONDS * 1000;
+    updateInterviewTimer(
+        "思考倒计时",
+        THINKING_SECONDS,
+        "倒计时归零后自动开启麦克风识别，最长回答3分钟"
+    );
+
+    interviewTimerInterval = setInterval(function() {
+        const remaining = Math.max(
+            0,
+            Math.ceil((interviewTimerDeadline - Date.now()) / 1000)
+        );
+        updateInterviewTimer(
+            "思考倒计时",
+            remaining,
+            "倒计时归零后自动开启麦克风识别，最长回答3分钟"
+        );
+
+        if (remaining <= 0) {
+            stopInterviewTimer();
+            beginAnswerListening();
+        }
+    }, 200);
+}
+
+function beginAnswerListening() {
+    if (
+        !socket ||
+        socket.readyState !== WebSocket.OPEN ||
+        answerEnding
+    ) {
+        return;
+    }
+
+    answerPhase = "starting";
+    voiceStatus.textContent = "正在启动语音识别";
+    voiceTip.textContent = "正在连接实时识别，请稍候……";
+    updateInterviewTimer(
+        "正在启动识别",
+        MAX_ANSWER_SECONDS,
+        "识别启动成功后开始3分钟回答计时"
+    );
+    transcriptState.textContent = "正在启动识别";
+    liveAnswer.textContent = "请开始回答……";
+
+    // 后端收到该消息后才创建本轮ASR；收到 listening(enabled=true) 后开始计时。
+    socket.send(JSON.stringify({ type: "audio_finished" }));
+}
+
+function startAnswerCountdown() {
+    stopInterviewTimer();
+    answerEnding = false;
+    answerPhase = "answering";
+    setEndAnswerButton(true);
+
+    voiceStatus.textContent = "正在回答";
+    voiceTip.textContent = "请在3分钟内完成回答，也可以随时点击下方按钮提前提交。";
+    transcriptState.textContent = "正在识别";
+    updateInterviewTimer(
+        "回答剩余时间",
+        MAX_ANSWER_SECONDS,
+        "最多180秒；您可以提前结束并提交答案"
+    );
+
+    interviewTimerDeadline = Date.now() + MAX_ANSWER_SECONDS * 1000;
+    interviewTimerInterval = setInterval(function() {
+        const remaining = Math.max(
+            0,
+            Math.ceil((interviewTimerDeadline - Date.now()) / 1000)
+        );
+        updateInterviewTimer(
+            "回答剩余时间",
+            remaining,
+            remaining <= 15
+                ? "回答时间即将结束，请尽快完成"
+                : "最多180秒；您可以提前结束并提交答案"
+        );
+
+        if (remaining <= 0) {
+            stopInterviewTimer();
+            endCandidateAnswer("timeout");
+        }
+    }, 200);
+}
+
+function endCandidateAnswer(reason) {
+    if (answerEnding || answerPhase !== "answering") {
+        return;
+    }
+
+    answerEnding = true;
+    answerPhase = "submitting";
+    stopInterviewTimer();
+    stopMicrophone();
+    setEndAnswerButton(false);
+
+    updateInterviewTimer(
+        reason === "timeout" ? "回答时间已结束" : "正在提交答案",
+        0,
+        reason === "timeout"
+            ? "已达到3分钟上限，正在整理最终识别结果……"
+            : "正在整理最终识别结果，请稍候……"
+    );
+
+    voiceStatus.textContent = "正在提交回答";
+    voiceTip.textContent = "正在获取最终识别结果并提交给AI，请稍候。";
+    transcriptState.textContent = "正在提交";
+    setAIState("正在提交回答", "thinking");
+    setAITip("正在结束本轮识别并整理完整答案。");
+
+    if (
+        socket &&
+        socket.readyState === WebSocket.OPEN
+    ) {
+        socket.send(JSON.stringify({
+            type: "end_answer",
+            reason: reason || "manual"
+        }));
+    } else {
+        voiceTip.textContent = "语音连接已断开，无法提交本轮回答。";
+    }
+}
+
+if (endAnswerButton) {
+    endAnswerButton.addEventListener("click", function() {
+        endCandidateAnswer("manual");
+    });
+}
+
+
+// =====================================================
+// 麦克风
+// =====================================================
+
+async function startMicrophone() {
+
+    if (microphoneRunning) {
+        return;
+    }
+
+    if (microphoneStarting) {
+        return;
+    }
+
+    if (
+        aiAudioPlaying ||
+        waitingForAIAudio
+    ) {
+
+        console.log(
+            "[MIC] AI还在说话，不启动麦克风"
+        );
+
+        return;
+
+    }
+
+    if (
+        !socket ||
+        socket.readyState !==
+        WebSocket.OPEN
+    ) {
+
+        console.warn(
+            "[MIC] WebSocket还没有连接"
+        );
+
+        return;
+
+    }
+
+    microphoneStarting = true;
+
+    try {
+
+        mediaStream =
+            await navigator.mediaDevices.getUserMedia({
+
+                audio: {
+
+                    channelCount: 1,
+
+                    sampleRate: 16000,
+
+                    echoCancellation: true,
+
+                    noiseSuppression: true,
+
+                    autoGainControl: true
+
+                }
+
+            });
+
+        audioContext =
+            new (
+                window.AudioContext ||
+                window.webkitAudioContext
+            )();
+
+        if (
+            audioContext.state ===
+            "suspended"
+        ) {
+
+            await audioContext.resume();
+
+        }
+
+        sourceNode =
+            audioContext.createMediaStreamSource(
+                mediaStream
+            );
+
+        processorNode =
+            audioContext.createScriptProcessor(
+                4096,
+                1,
+                1
+            );
+
+        processorNode.onaudioprocess =
+            function(event) {
+
+                if (!microphoneRunning) {
+                    return;
+                }
+
+                if (
+                    aiAudioPlaying ||
+                    waitingForAIAudio
+                ) {
+
+                    return;
+
+                }
+
+                if (
+                    !socket ||
+                    socket.readyState !==
+                    WebSocket.OPEN
+                ) {
+
+                    return;
+
+                }
+
+                const input =
+                    event
+                        .inputBuffer
+                        .getChannelData(0);
+
+                const resampled =
+                    resampleTo16k(
+                        input,
+                        audioContext.sampleRate
+                    );
+
+                const pcm =
+                    convertFloat32ToPCM16(
+                        resampled
+                    );
+
+                if (
+                    pcm.byteLength > 0 &&
+                    socket.readyState ===
+                    WebSocket.OPEN
+                ) {
+
+                    socket.send(
+                        pcm
+                    );
+
+                }
+
+            };
+
+        sourceNode.connect(
+            processorNode
+        );
+
+        const muteGain =
+            audioContext.createGain();
+
+        muteGain.gain.value = 0;
+
+        processorNode.connect(
+            muteGain
+        );
+
+        muteGain.connect(
+            audioContext.destination
+        );
+
+        processorNode._muteGain =
+            muteGain;
+
+        microphoneRunning = true;
+
+        voiceStatus.textContent =
+            "正在聆听";
+
+        voiceTip.textContent =
+            "可以连续回答，系统会实时识别您的语音";
+
+        setAIState(
+            "正在聆听",
+            "listening"
+        );
+
+        setAITip(
+            "请直接回答，系统会实时识别您的语音。"
+        );
+
+        micCircle.className =
+            "mic-circle listening";
+
+    }
+    catch (error) {
+
+        console.error(
+            "[MIC] 麦克风启动失败：",
+            error
+        );
+
+        voiceStatus.textContent =
+            "麦克风启动失败";
+
+        voiceTip.textContent =
+            "请检查浏览器麦克风权限";
+
+        setAITip(
+            "麦克风启动失败，请检查浏览器权限。"
+        );
+
+        alert(
+            "无法使用麦克风，请允许浏览器访问麦克风后重新开始面试。"
+        );
+
+    }
+    finally {
+
+        microphoneStarting = false;
+
+    }
+
+}
+
+
+// =====================================================
+// 重采样到16k
+// =====================================================
+
+function resampleTo16k(
+    input,
+    inputSampleRate
+) {
+
+    const targetSampleRate =
+        16000;
+
+    if (
+        inputSampleRate ===
+        targetSampleRate
+    ) {
+
+        return input;
+
+    }
+
+    if (
+        !input ||
+        input.length === 0
+    ) {
+
+        return new Float32Array(0);
+
+    }
+
+    const ratio =
+        inputSampleRate /
+        targetSampleRate;
+
+    const newLength =
+        Math.max(
+            1,
+            Math.round(
+                input.length /
+                ratio
+            )
+        );
+
+    const result =
+        new Float32Array(
+            newLength
+        );
+
+    for (
+        let i = 0;
+        i < newLength;
+        i++
+    ) {
+
+        const position =
+            i * ratio;
+
+        const left =
+            Math.floor(
+                position
+            );
+
+        const right =
+            Math.min(
+                left + 1,
+                input.length - 1
+            );
+
+        const fraction =
+            position - left;
+
+        result[i] =
+            input[left] +
+            (
+                input[right] -
+                input[left]
+            ) *
+            fraction;
+
+    }
+
+    return result;
+
+}
+
+
+// =====================================================
+// 停止麦克风
+// =====================================================
+
+function stopMicrophone() {
+
+    microphoneRunning = false;
+
+    if (processorNode) {
+
+        try {
+
+            processorNode.disconnect();
+
+        }
+        catch (e) {}
+
+        if (
+            processorNode._muteGain
+        ) {
+
+            try {
+
+                processorNode
+                    ._muteGain
+                    .disconnect();
+
+            }
+            catch (e) {}
+
+        }
+
+    }
+
+    if (sourceNode) {
+
+        try {
+
+            sourceNode.disconnect();
+
+        }
+        catch (e) {}
+
+    }
+
+    if (audioContext) {
+
+        try {
+
+            audioContext.close();
+
+        }
+        catch (e) {}
+
+        audioContext = null;
+
+    }
+
+    if (mediaStream) {
+
+        mediaStream
+            .getTracks()
+            .forEach(
+                function(track) {
+
+                    track.stop();
+
+                }
+            );
+
+        mediaStream = null;
+
+    }
+
+    processorNode = null;
+
+    sourceNode = null;
+
+}
+
+
+// =====================================================
+// Float32 → PCM16
+// =====================================================
+
+function convertFloat32ToPCM16(
+    float32Array
+) {
+
+    const buffer =
+        new ArrayBuffer(
+            float32Array.length * 2
+        );
+
+    const view =
+        new DataView(
+            buffer
+        );
+
+    for (
+        let i = 0;
+        i < float32Array.length;
+        i++
+    ) {
+
+        let sample =
+            float32Array[i];
+
+        sample =
+            Math.max(
+                -1,
+                Math.min(
+                    1,
+                    sample
+                )
+            );
+
+        const intSample =
+            sample < 0
+                ? sample * 0x8000
+                : sample * 0x7fff;
+
+        view.setInt16(
+            i * 2,
+            intSample,
+            true
+        );
+
+    }
+
+    return buffer;
+
+}
+
+
+// =====================================================
+// TTS
+// =====================================================
+
+async function playAudioBase64(
+    base64,
+    contentType
+) {
+
+    stopMicrophone();
+
+    aiAudioPlaying = true;
+
+    waitingForAIAudio = true;
+
+    voiceStatus.textContent =
+        "AI正在说话";
+
+    voiceTip.textContent =
+        "请听完AI面试官的问题";
+
+    setAIState(
+        "AI正在说话",
+        "active"
+    );
+
+    setAITip(
+        "请先听完AI面试官的问题。"
+    );
+
+    setProcess(
+        "question"
+    );
+
+    if (!base64) {
+
+        aiAudioPlaying = false;
+
+        return;
+
+    }
+
+    try {
+
+        const binaryString =
+            atob(base64);
+
+        const bytes =
+            new Uint8Array(
+                binaryString.length
+            );
+
+        for (
+            let i = 0;
+            i < binaryString.length;
+            i++
+        ) {
+
+            bytes[i] =
+                binaryString.charCodeAt(i);
+
+        }
+
+        const blob =
+            new Blob(
+                [bytes],
+                {
+                    type:
+                        contentType ||
+                        "audio/mpeg"
+                }
+            );
+
+        const url =
+            URL.createObjectURL(
+                blob
+            );
+
+        const audio =
+            new Audio();
+
+        audio.preload = "auto";
+
+        audio.src = url;
+
+        const playbackFinished =
+            new Promise(
+                function(resolve) {
+
+                    let finished = false;
+
+                    function finish() {
+
+                        if (finished) {
+                            return;
+                        }
+
+                        finished = true;
+
+                        resolve();
+
+                    }
+
+                    audio.onended =
+                        finish;
+
+                    audio.onerror =
+                        finish;
+
+                    audio.onabort =
+                        finish;
+
+                    setTimeout(
+                        function() {
+
+                            if (!finished) {
+
+                                finish();
+
+                            }
+
+                        },
+                        60000
+                    );
+
+                }
+            );
+
+        try {
+
+            await audio.play();
+
+        }
+        catch (playError) {
+
+            console.error(
+                "[TTS] audio.play()失败",
+                playError
+            );
+
+            voiceTip.textContent =
+                "浏览器阻止了自动播放，请检查浏览器声音权限";
+
+            aiAudioPlaying = false;
+
+            waitingForAIAudio = false;
+
+            URL.revokeObjectURL(
+                url
+            );
+
+            return;
+
+        }
+
+        await playbackFinished;
+
+        URL.revokeObjectURL(
+            url
+        );
+
+    }
+    catch (error) {
+
+        console.error(
+            "[TTS] 播放异常：",
+            error
+        );
+
+    }
+    finally {
+
+        aiAudioPlaying = false;
+
+        waitingForAIAudio = false;
+
+    }
+
+}
+
+
+// =====================================================
+// 显示问题
+// =====================================================
+
+function showQuestion(
+    question,
+    phase
+) {
+
+    aiQuestion.textContent =
+        question ||
+        "正在准备下一道问题……";
+
+    roundNumber.textContent =
+        "第 " +
+        currentRound +
+        " / 10 轮";
+
+    if (
+        phase ===
+        "professional"
+    ) {
+
+        phaseLabel.textContent =
+            "专业能力面试";
+
+    }
+    else {
+
+        phaseLabel.textContent =
+            "招聘要求验证";
+
+    }
+
+}
+
+
+// =====================================================
+// 最终结果
+// =====================================================
+
+function showFinalResult(
+    result
+) {
+
+    if (!result) {
+
+        alert(
+            "面试已经结束，但没有收到最终评价。"
+        );
+
+        return;
+    }
+
+    stopMicrophone();
+
+    stopCamera();
+
+    document.body.classList.remove(
+        "interview-active"
+    );
+
+    document
+        .getElementById("interviewRoom")
+        .style.display = "none";
+
+    const finalResult =
+        document.getElementById(
+            "finalResult"
+        );
+
+    finalResult.style.display =
+        "block";
+
+    document
+        .getElementById(
+            "recommendation"
+        )
+        .textContent =
+        result.recommendation ||
+        "待核实";
+
+    document.getElementById("overallMatchPercent").textContent =
+        formatPercent(result.overall_match_percent ?? result.overall_score);
+    document.getElementById("recruitmentScore").textContent =
+        formatPercent(result.requirement_match_percent ?? result.requirement_score);
+    document.getElementById("hardRequirementPercent").textContent =
+        formatPercent(result.hard_requirement_percent ?? result.hard_requirement_score);
+    document.getElementById("professionalScore").textContent =
+        formatPercent(result.professional_match_percent ?? result.professional_score);
+
+    const scoreBreakdown = result.score_breakdown || {};
+    document.getElementById("overallFormula").textContent =
+        `招聘要求 ${formatWeight(scoreBreakdown.requirement_weight)} + 专业能力 ${formatWeight(scoreBreakdown.professional_weight)}`;
+    renderDimensionDetails(
+        result.dimension_scores || {},
+        scoreBreakdown.dimension_weights || {},
+        scoreBreakdown.note || ""
+    );
+    renderRequirementDetails(result.requirement_details || []);
+    renderRequirementStats(
+        result.requirement_statistics || {},
+        result.hard_requirement_statistics || {},
+        result.requirement_match_percent ?? result.requirement_score,
+        result.hard_requirement_percent ?? result.hard_requirement_score
+    );
+    renderCompetencyDetails(
+        result.competency_details || result.competency_evaluations || [],
+        result.evaluation_standard || {}
+    );
+    renderResumeEvidence(result.resume_evidence || {});
+    renderVisualAlerts(result.visual_assessment || {});
+
+    document.getElementById("summary").textContent =
+    result.summary || result.interview_conclusion || "暂无";
+
+    const strengths = Array.isArray(result.strengths) ? result.strengths : [];
+    const risks = Array.isArray(result.risks ?? result.risk_items)
+        ? (result.risks ?? result.risk_items)
+        : [];
+    document.getElementById("strengths").textContent = formatList(strengths);
+    document.getElementById("risks").textContent = formatList(risks);
+    document.getElementById("riskCount").textContent = `（${strengths.length} 项优势，${risks.length} 项关注）`;
+
+        finalResult.scrollIntoView({
+            behavior: "smooth"
+        });
+
+    }
+
+function formatPercent(value) {
+    return value === null || value === undefined || value === ""
+        ? "待评估"
+        : `${Number(value).toFixed(1)}%`;
+}
+
+function formatWeight(value) {
+    return value === null || value === undefined || value === ""
+        ? "—"
+        : `${(Number(value) * 100).toFixed(0)}%`;
+}
+
+function appendEvaluationItem(container, title, percent, lines = [], displayValue = null) {
+    const card = document.createElement("div");
+    card.className = "evaluation-item";
+    const head = document.createElement("div");
+    head.className = "evaluation-item-head";
+    const label = document.createElement("span");
+    label.textContent = title || "未命名评估项";
+    const value = document.createElement("span");
+    value.textContent = displayValue || formatPercent(percent);
+    head.append(label, value);
+    card.append(head);
+    if (percent !== null && percent !== undefined && percent !== "") {
+        const bar = document.createElement("div");
+        bar.className = "evaluation-bar";
+        const fill = document.createElement("div");
+        fill.className = "evaluation-bar-fill";
+        fill.style.width = `${Math.max(0, Math.min(100, Number(percent)))}%`;
+        bar.append(fill);
+        card.append(bar);
+    }
+    if (lines.length) {
+        const meta = document.createElement("div");
+        meta.className = "evaluation-item-meta";
+        meta.textContent = lines.filter(Boolean).join("\n");
+        card.append(meta);
+    }
+    container.append(card);
+}
+
+function renderDimensionDetails(dimensions, weights, note) {
+    const container = document.getElementById("dimensionDetails");
+    container.replaceChildren();
+    const assessed = Object.entries(dimensions).filter(([name, item]) =>
+        name !== "其他专业能力" && (item.question_count || 0) > 0
+    );
+    assessed.forEach(([name, item]) => {
+        appendEvaluationItem(container, name, item.score, [
+            `计入专业能力的权重：${formatWeight(item.weight ?? weights[name])}`,
+            `已评估 ${item.question_count} 题`
+        ]);
+    });
+    const other = dimensions["其他专业能力"];
+    if (other?.question_count) {
+        appendEvaluationItem(container, "其他专业能力（不计入核心加权）", other.score,
+            [`已评估 ${other.question_count} 题`]);
+    }
+    document.getElementById("dimensionCount").textContent = `（${assessed.length} 个已评估维度）`;
+    if (!container.childElementCount) container.textContent = "暂无可展示的专业能力维度评分。";
+    document.getElementById("dimensionWeightNote").textContent = note ||
+        "专业能力由已评估维度按权重重新归一化；未评估维度不按 0% 计算。";
+}
+
+function renderRequirementDetails(details) {
+    const container = document.getElementById("requirementDetails");
+    container.replaceChildren();
+    const statusLabel = {met: "已满足", unmet: "未满足", unverified: "待核实"};
+    details.forEach(item => appendEvaluationItem(
+        container,
+        item.requirement || item.name,
+        null,
+        [`${item.hard ? "硬性条件" : "一般要求"} · ${statusLabel[item.status] || "待核实"}`,
+         item.evidence && `依据：${item.evidence}`,
+         item.comment,
+         ...(item.resume_materials || []).map(material =>
+             [`简历材料线索：${material.certificate_title || material.name || material.description || "证书图片"}`,
+              material.issuing_organization && `发证机构线索：${material.issuing_organization}`,
+              material.validity_text && `有效期线索：${material.validity_text}`,
+              material.verification_status || "图片内容待人工核验"].filter(Boolean).join("；"))
+        ],
+        statusLabel[item.status] || "待核实"
+    ));
+    document.getElementById("requirementCount").textContent = `（${details.length} 项）`;
+    if (!container.childElementCount) container.textContent = "暂无逐项招聘要求核验记录。";
+}
+
+function renderRequirementStats(standard, hard, requirementPercent, hardPercent) {
+    const formatStats = stats =>
+        `${stats.met ?? 0} 项满足，${stats.unmet ?? 0} 项未满足，${stats.unverified ?? 0} 项待核实（共 ${stats.total ?? 0} 项）`;
+    const standardText = standard.total
+        ? `全部招聘要求：${formatStats(standard)}`
+        : requirementPercent !== null && requirementPercent !== undefined
+            ? "后端返回了招聘匹配率，但没有返回逐项核验记录。"
+            : "暂无招聘要求核验记录。";
+    const hardText = hard.total
+        ? `硬性条件：${formatStats(hard)}`
+        : hardPercent !== null && hardPercent !== undefined
+            ? "后端返回了硬性条件匹配率，但没有返回逐项核验记录。"
+            : "暂无硬性条件核验记录。";
+    document.getElementById("requirementStats").textContent =
+        `${standardText} ${hardText} 未核实要求不计为满足。`;
+}
+
+function renderCompetencyDetails(items, evaluationStandard) {
+    const container = document.getElementById("competencyDetails");
+    container.replaceChildren();
+    const pointTextById = {};
+    const pointWeightById = {};
+    const criterionById = {};
+    (evaluationStandard.dimensions || []).forEach(dimension => {
+        (dimension.criteria || []).forEach(criterion => {
+            criterionById[criterion.criterion_id] = criterion;
+            (criterion.key_points || []).forEach(point => {
+                pointTextById[point.point_id] = point.text || point.point_id;
+                pointWeightById[point.point_id] = Number(point.weight) || 0;
+            });
+        });
+    });
+    items.forEach(item => appendEvaluationItem(
+        container,
+        item.competency || item.question || "专业能力评估项",
+        item.score,
+        [
+            item.question && item.question !== item.competency ? `问题：${item.question}` : "",
+            item.evidence && `回答依据：${item.evidence}`,
+            item.comment,
+            item.covered_points?.length && `已覆盖题目要点：${item.covered_points.join("、")}`,
+            item.missing_points?.length && `待补充题目要点：${item.missing_points.join("、")}`,
+            ...(item.criteria_evaluations || []).map(evaluation => {
+                const criterion = criterionById[evaluation.criterion_id] || {};
+                const title = criterion.name || evaluation.criterion_id || "图谱评估标准";
+                if (evaluation.status !== "assessed") return `${title}：未评估`;
+                const matched = (evaluation.matched_point_ids || []).map(id => pointTextById[id] || id);
+                const missing = (evaluation.missing_point_ids || []).map(id => pointTextById[id] || id);
+                const pointIds = (criterion.key_points || []).map(point => point.point_id);
+                const totalWeight = pointIds.reduce((sum, id) => sum + (pointWeightById[id] || 0), 0);
+                const reportedIds = new Set([...(evaluation.matched_point_ids || []), ...(evaluation.missing_point_ids || [])]);
+                const matchedIds = new Set(evaluation.matched_point_ids || []);
+                const matchedWeight = pointIds.reduce((sum, id) => sum + (matchedIds.has(id) ? (pointWeightById[id] || 0) : 0), 0);
+                const hasPointAssessment = pointIds.some(id => reportedIds.has(id));
+                const score = totalWeight > 0 && hasPointAssessment ? matchedWeight / totalWeight * 100 : evaluation.score;
+                return `${title}（${formatPercent(score)}）：命中 ${matched.length ? matched.join("、") : "无"}；缺少 ${missing.length ? missing.join("、") : "无"}${evaluation.evidence ? `；依据：${evaluation.evidence}` : ""}`;
+            })
+        ]
+    ));
+    document.getElementById("competencyCount").textContent = `（${items.length} 题）`;
+    if (!container.childElementCount) container.textContent = "暂无逐题专业能力评估记录。";
+}
+
+function renderResumeEvidence(evidence) {
+    const container = document.getElementById("resumeEvidence");
+    container.replaceChildren();
+    const certificates = Array.isArray(evidence.certificates) ? evidence.certificates : [];
+    const images = Array.isArray(evidence.images) ? evidence.images : [];
+    const claims = Array.isArray(evidence.items) ? evidence.items : [];
+    const visibleClaims = claims
+        .filter(item => !["certificate_claim", "certificate_image", "resume_image_description"].includes(item.evidence_type))
+        .slice(0, 80);
+    visibleClaims
+        .forEach(item => {
+            const source = item.source || {};
+            const locator = source.locator || {};
+            const location = locator.page ? `第 ${locator.page} 页` : locator.image ? `第 ${locator.image} 张图` : "";
+            appendEvaluationItem(
+                container,
+                `${item.label || item.field || "简历信息"}：${item.value || "未识别"}`,
+                null,
+                [source.file_name && `来源文件：${source.file_name}`, location && `材料位置：${location}`, item.verification?.note || "简历提取信息，尚未独立核验"],
+                "待核验"
+            );
+        });
+    certificates.forEach(item => appendEvaluationItem(
+        container,
+        item.name || "简历提取的证书信息",
+        null,
+        [item.source || "简历提取", "该信息来自简历自述，尚未核验"],
+        "待核验"
+    ));
+    images.forEach(item => {
+        const status = item.analysis_status === "completed"
+            ? "图像线索"
+            : `图像分析：${item.analysis_status || "待处理"}`;
+        appendEvaluationItem(
+            container,
+            item.name || "简历图片",
+            null,
+            [item.category && `图片类别：${item.category}`,
+             item.description,
+             item.certificate_title && `证书名称线索：${item.certificate_title}`,
+             item.issuing_organization && `发证机构线索：${item.issuing_organization}`,
+             item.validity_text && `有效期线索：${item.validity_text}`,
+             item.certificate_text?.length && `识别文字：${item.certificate_text.join("、")}`,
+             item.visible_items?.length && `识别到：${item.visible_items.join("、")}`,
+             item.uncertainties?.length && `无法确认：${item.uncertainties.join("、")}`],
+            status
+        );
+    });
+    document.getElementById("resumeEvidenceCount").textContent = `（${visibleClaims.length + certificates.length + images.length} 条）`;
+    if (!container.childElementCount) container.textContent = "没有可展示的简历证书或图片线索。";
+}
+
+function renderVisualAlerts(visual) {
+    const events = Array.isArray(visual.events_requiring_human_review)
+        ? visual.events_requiring_human_review
+        : [];
+    const labels = {
+        phone_detected: "检测到手机",
+        looking_left: "持续偏向左侧",
+        looking_right: "持续偏向右侧",
+        looking_down: "持续低头",
+        looking_up: "持续抬头",
+        multiple_persons: "检测到多人",
+        no_person: "暂未检测到人员",
+        face_lost: "暂未检测到面部"
+    };
+    const makeCards = (container, list) => {
+        container.replaceChildren();
+        list.forEach(event => {
+            const timestamp = Number(event.timestamp);
+            const timeText = Number.isFinite(timestamp) && timestamp > 0
+                ? new Date(timestamp * 1000).toLocaleTimeString([], {hour: "2-digit", minute: "2-digit", second: "2-digit"})
+                : "时间未记录";
+            const duration = Number(event.duration);
+            appendEvaluationItem(
+                container,
+                event.event_label || labels[event.event_type] || event.event_type || "行为提醒",
+                null,
+                [`发生时间：${timeText}`, Number.isFinite(duration) ? `持续约 ${duration.toFixed(1)} 秒` : ""],
+                event.event_level === "warning" ? "提醒" : "留意"
+            );
+        });
+    };
+    const summary = document.getElementById("visualAlertSummary");
+    const recent = document.getElementById("visualAlertList");
+    const more = document.getElementById("visualAlertMore");
+    const all = document.getElementById("visualAlertAll");
+    if (events.length) {
+        summary.textContent = `记录到 ${events.length} 项需要人工留意的持续行为。`;
+        makeCards(recent, events.slice(-4).reverse());
+        if (events.length > 4) {
+            more.style.display = "block";
+            more.querySelector("summary").textContent = `查看全部 ${events.length} 项事件`;
+            makeCards(all, [...events].reverse());
+        } else {
+            more.style.display = "none";
+            all.replaceChildren();
+        }
+    } else {
+        summary.textContent = visual.status === "not_available"
+            ? "本场没有可用的视觉检测记录。"
+            : "没有记录到触发提醒的持续行为。";
+        recent.replaceChildren();
+        more.style.display = "none";
+        all.replaceChildren();
+    }
+}
+
+
+// =====================================================
+// 数组格式化
+// =====================================================
+
+function formatList(
+    value
+) {
+
+    if (!value) {
+        return "暂无";
+    }
+
+    if (!Array.isArray(value)) {
+        return String(value);
+    }
+
+    if (value.length === 0) {
+        return "暂无";
+    }
+
+    return value
+        .map(
+            function(
+                item,
+                index
+            ) {
+
+                return (
+                    (index + 1) +
+                    ". " +
+                    item
+                );
+
+            }
+        )
+        .join("\n");
+
+}
+
+
+// =====================================================
+// 状态提示
+// =====================================================
+
+function showStatus(
+    message,
+    success
+) {
+
+    const status =
+        document.getElementById(
+            "status"
+        );
+
+    status.textContent =
+        message;
+
+    status.className =
+        success
+            ? "status success"
+            : "status error";
+
+}
+
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,30 @@
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Candidate files, local data, and database exports
+/data/
+*.sql.gz
+*.dump
+*.sqlite
+*.sqlite3
+
+# Local Python environment and generated files
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.log
+
+# Local backup copies
+*_backup.py
+*_backup.html
+
+/aliyun_nls_sdk/alibabacloud-nls-python-sdk-dev/build/
+/aliyun_nls_sdk/alibabacloud-nls-python-sdk-dev/tests/*.wav
